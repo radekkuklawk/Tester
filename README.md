@@ -37,6 +37,8 @@ Przy pierwszym uruchomieniu aplikacja dodaje zestaw przykładowy. Możesz go usu
 
 ## Format pliku JSON
 
+Gotowy prompt do generowania zestawów w czacie AI (ChatGPT, Claude, Gemini) jest w pliku [PROMPT-DO-CZATU.md](PROMPT-DO-CZATU.md).
+
 ```json
 {
   "title": "Ustawa o rachunkowości",
