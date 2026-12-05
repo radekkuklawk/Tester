@@ -1,0 +1,9 @@
+{
+  "appId": "pl.testy.egzaminacyjne",
+  "appName": "Testy egzaminacyjne",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#F5F6FA"
+  }
+}

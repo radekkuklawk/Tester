@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Testy egzaminacyjne</string>
+    <string name="title_activity_main">Testy egzaminacyjne</string>
+    <string name="package_name">pl.testy.egzaminacyjne</string>
+    <string name="custom_url_scheme">pl.testy.egzaminacyjne</string>
+</resources>

@@ -1,0 +1,2 @@
+{ "title": "<img src=x onerror=\"window.__xss=1\">Tytuł", "category": "<b>kat</b>", "description": "<script>window.__xss=2</script>",
+  "questions": [ {"id":"x1","question":"<img src=x onerror=\"window.__xss=3\">Pytanie?","answers":["<b>A</b>","<i>B</i>"],"correctAnswers":[1],"explanation":"<img src=x onerror=\"window.__xss=4\">"} ] }

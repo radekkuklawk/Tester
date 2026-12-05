@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F6FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1220" media="(prefers-color-scheme: dark)">
+<!-- Polityka bezpieczeństwa: brak zasobów zewnętrznych i brak połączeń z internetem -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Testy egzaminacyjne</title>
+<style>
+/* =========================================================
+   1. ZMIENNE / MOTYW
+   ========================================================= */
+:root {
+  --bg: #F5F6FA;
+  --surface: #FFFFFF;
+  --surface-2: #EEF0F6;
+  --border: #E1E4EE;
+  --text: #151A2D;
+  --text-2: #5A6178;
+  --primary: #4C5FD5;
+  --primary-strong: #3A4BBE;
+  --primary-soft: #ECEFFE;
+  --primary-text: #3A4BBE;
+  --success: #15905A;
+  --success-soft: #E5F5EC;
+  --danger: #D23F4C;
+  --danger-soft: #FCEBEC;
+  --warn: #B87503;
+  --warn-soft: #FDF3E0;
+  --focus: #8A98F0;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 1px 3px rgba(16, 24, 40, .06);
+  --radius: 16px;
+  --tabbar-h: 64px;
+  /* W aplikacji Android (Capacitor) wartości mogą przyjść jako --safe-area-inset-* */
+  --safe-t: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-b: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --maxw: 760px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0F1220;
+    --surface: #171B2E;
+    --surface-2: #20253C;
+    --border: #2B3152;
+    --text: #E8EAF4;
+    --text-2: #9AA1BD;
+    --primary: #6F7FF0;
+    --primary-strong: #5A6BE6;
+    --primary-soft: #232A55;
+    --primary-text: #AAB5FF;
+    --success: #3CC384;
+    --success-soft: #133326;
+    --danger: #F06A75;
+    --danger-soft: #3A1A20;
+    --warn: #F0B44A;
+    --warn-soft: #3A2B12;
+    --focus: #8A98F0;
+    --shadow: none;
+  }
+}
+
+/* =========================================================
+   2. PODSTAWY
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+button { font: inherit; color: inherit; }
+h1, h2, h3, p { margin: 0; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.icon svg, .btn svg { width: 20px; height: 20px; flex: 0 0 auto; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.screen {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: calc(16px + var(--safe-t)) 16px calc(var(--tabbar-h) + 100px + var(--safe-b));
+}
+.screen.no-tabbar { padding-bottom: calc(40px + var(--safe-b)); }
+
+/* Nagłówek strony */
+.page-header { display: flex; align-items: center; gap: 12px; margin: 8px 0 20px; min-height: 44px; }
+.page-header .grow { flex: 1; min-width: 0; }
+.page-title { font-size: 1.75rem; font-weight: 750; letter-spacing: -.02em; line-height: 1.2; }
+.page-sub { color: var(--text-2); font-size: .9375rem; margin-top: 2px; }
+.section-title { font-size: .8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); margin: 24px 0 10px; }
+
+/* =========================================================
+   3. PRZYCISKI
+   ========================================================= */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 16px;
+  border-radius: 12px; border: 1px solid transparent;
+  font-weight: 600; font-size: .9375rem; line-height: 1.2;
+  cursor: pointer; user-select: none; text-decoration: none;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:not(:disabled):active { background: var(--primary-strong); }
+.btn-secondary { background: var(--primary-soft); color: var(--primary-text); }
+.btn-ghost { background: var(--surface); border-color: var(--border); color: var(--text); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger-ghost { background: transparent; border-color: var(--border); color: var(--danger); }
+.btn-icon { width: 44px; padding: 0; flex: 0 0 auto; }
+.btn-block { width: 100%; }
+.btn-lg { min-height: 52px; font-size: 1rem; }
+@media (hover: hover) {
+  .btn-primary:not(:disabled):hover { background: var(--primary-strong); }
+  .btn-secondary:not(:disabled):hover, .btn-ghost:not(:disabled):hover { border-color: var(--primary); }
+  .btn-danger-ghost:not(:disabled):hover { border-color: var(--danger); }
+}
+
+/* =========================================================
+   4. KARTY / ELEMENTY WSPÓLNE
+   ========================================================= */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 24px; padding: 2px 10px; border-radius: 999px;
+  background: var(--primary-soft); color: var(--primary-text);
+  font-size: .75rem; font-weight: 650; line-height: 1.3;
+  max-width: 100%; overflow-wrap: anywhere;
+}
+.chip.success { background: var(--success-soft); color: var(--success); }
+.chip.danger { background: var(--danger-soft); color: var(--danger); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.neutral { background: var(--surface-2); color: var(--text-2); }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--text-2); font-size: .8125rem; }
+.list { display: grid; gap: 12px; }
+.empty {
+  text-align: center; padding: 40px 20px;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.empty-icon {
+  width: 64px; height: 64px; border-radius: 20px;
+  display: grid; place-items: center;
+  background: var(--primary-soft); color: var(--primary-text);
+}
+.empty-icon svg { width: 30px; height: 30px; }
+.empty h2 { font-size: 1.125rem; }
+.empty p { color: var(--text-2); max-width: 360px; }
+.empty .btn { min-width: 220px; }
+
+/* Biblioteka */
+.set-card h3 { font-size: 1.0625rem; line-height: 1.35; overflow-wrap: anywhere; margin-top: 6px; }
+.set-desc {
+  color: var(--text-2); font-size: .9375rem; margin-top: 6px; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.set-card .meta { margin-top: 12px; }
+.set-card-top { display: flex; align-items: flex-start; gap: 8px; }
+.set-card-top .chip { margin-top: 10px; }
+.set-card-top .grow { flex: 1; min-width: 0; }
+.set-card-top .btn-icon { margin: -4px -4px 0 0; }
+.set-card-top .btn-icon + .btn-icon { margin-left: 0; }
+.btn-plain { background: transparent; border-color: transparent; color: var(--text-2); }
+.btn-plain.danger { color: var(--danger); }
+@media (hover: hover) { .btn-plain:hover { background: var(--surface-2); } }
+.card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.card-actions .btn { flex: 1 1 140px; min-width: 0; padding: 0 12px; min-height: 48px; white-space: nowrap; }
+@media (max-width: 380px) { .card-actions .btn { padding: 0 8px; } .card-actions .btn svg { display: none; } }
+
+.banner {
+  display: flex; flex-direction: column; gap: 12px;
+  background: var(--primary-soft); border: 1px solid transparent; border-radius: var(--radius);
+  padding: 16px; margin-bottom: 16px;
+}
+.banner-title { font-weight: 700; overflow-wrap: anywhere; }
+.banner .meta { color: var(--primary-text); }
+.banner-actions { display: flex; gap: 8px; }
+.banner-actions .btn-primary { flex: 1; }
+
+/* Dolna nawigacja */
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  background: var(--surface); border-top: 1px solid var(--border);
+  padding-bottom: var(--safe-b);
+}
+.tabbar-inner { display: flex; max-width: var(--maxw); margin: 0 auto; }
+.tab {
+  flex: 1; height: var(--tabbar-h);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: none; border: 0; cursor: pointer;
+  color: var(--text-2); font-size: .75rem; font-weight: 650;
+}
+.tab svg { width: 24px; height: 24px; }
+.tab.active { color: var(--primary); }
+.fab {
+  position: fixed; z-index: 31;
+  right: max(16px, calc((100vw - var(--maxw)) / 2 + 16px));
+  bottom: calc(var(--tabbar-h) + 16px + var(--safe-b));
+  min-height: 56px; padding: 0 22px; border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(76, 95, 213, .35);
+}
+
+/* =========================================================
+   5. EKRAN TESTU
+   ========================================================= */
+.screen.quiz { padding-top: 0; padding-bottom: calc(100px + var(--safe-b)); }
+.quiz-top {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--bg);
+  margin: 0 -16px; padding: calc(10px + var(--safe-t)) 16px 6px;
+  border-bottom: 1px solid var(--border);
+}
+.quiz-bar { display: flex; align-items: center; gap: 8px; }
+.quiz-bar .grow { flex: 1; min-width: 0; }
+.quiz-set-title { font-weight: 700; font-size: .9375rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.quiz-mode { font-size: .75rem; color: var(--text-2); font-weight: 600; }
+.quiz-status { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 10px 0 6px; font-size: .875rem; }
+.quiz-status strong { font-size: 1rem; }
+.quiz-status span { color: var(--text-2); }
+.progress { height: 6px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.progress > span { display: block; height: 100%; width: 0; background: var(--primary); border-radius: inherit; transition: width .2s; }
+.qstrip { display: flex; gap: 6px; overflow-x: auto; padding: 10px 2px 6px; scrollbar-width: thin; }
+.qdot {
+  flex: 0 0 auto; min-width: 40px; height: 40px; padding: 0 6px;
+  border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
+  font-size: .8125rem; font-weight: 650; color: var(--text-2); cursor: pointer;
+}
+.qdot.answered { background: var(--primary); border-color: var(--primary); color: #fff; }
+.qdot.correct { background: var(--success); border-color: var(--success); color: #fff; }
+.qdot.wrong { background: var(--danger); border-color: var(--danger); color: #fff; }
+.qdot.current { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
+.legend { display: flex; gap: 14px; font-size: .75rem; color: var(--text-2); padding: 0 2px 4px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; border: 1px solid var(--border); background: var(--surface); }
+.legend i.a { background: var(--primary); border-color: var(--primary); }
+
+.question-card { margin-top: 16px; }
+.question-text { font-size: 1.125rem; font-weight: 650; line-height: 1.5; margin-top: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.options { display: grid; gap: 10px; margin-top: 18px; }
+.option {
+  display: flex; align-items: flex-start; gap: 12px;
+  width: 100%; min-height: 56px; padding: 13px 14px;
+  text-align: left; line-height: 1.45;
+  background: var(--surface); color: var(--text);
+  border: 1.5px solid var(--border); border-radius: 14px;
+  cursor: pointer; transition: border-color .12s, background-color .12s;
+}
+button.option:disabled { cursor: default; opacity: 1; }
+.option-key {
+  flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: .8125rem; font-weight: 750;
+  background: var(--surface-2); color: var(--text-2); border: 1.5px solid var(--border);
+}
+.options.multi .option-key { border-radius: 8px; }
+.option-body { flex: 1; min-width: 0; padding-top: 3px; }
+.option-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.option-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.option.selected { border-color: var(--primary); background: var(--primary-soft); }
+.option.selected .option-key { background: var(--primary); border-color: var(--primary); color: #fff; }
+.option.is-correct { border-color: var(--success); background: var(--success-soft); }
+.option.is-correct .option-key { background: var(--success); border-color: var(--success); color: #fff; }
+.option.is-wrong { border-color: var(--danger); background: var(--danger-soft); }
+.option.is-wrong .option-key { background: var(--danger); border-color: var(--danger); color: #fff; }
+.option.is-missed { border-color: var(--success); border-style: dashed; }
+.option.is-missed .option-key { color: var(--success); border-color: var(--success); }
+@media (hover: hover) { button.option:not(:disabled):hover { border-color: var(--primary); } }
+.hint { font-size: .8125rem; color: var(--text-2); margin-top: 12px; }
+
+.feedback { margin-top: 16px; border-radius: 14px; padding: 14px; scroll-margin-bottom: calc(96px + var(--safe-b)); }
+.feedback.ok { background: var(--success-soft); }
+.feedback.bad { background: var(--danger-soft); }
+.feedback-title { font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.feedback.ok .feedback-title { color: var(--success); }
+.feedback.bad .feedback-title { color: var(--danger); }
+.explanation { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); font-size: .9375rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.explanation-label { display: block; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text-2); margin-bottom: 4px; }
+
+.bottom-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  background: var(--surface); border-top: 1px solid var(--border);
+  padding: 12px 16px calc(12px + var(--safe-b));
+}
+.bottom-bar-inner { max-width: var(--maxw); margin: 0 auto; display: flex; gap: 12px; }
+.bottom-bar .btn { flex: 1; min-height: 52px; }
+
+/* =========================================================
+   6. WYNIKI / PRZEGLĄD / HISTORIA
+   ========================================================= */
+.result-head { text-align: center; }
+.ring {
+  --p: 0; --c: var(--primary);
+  width: 168px; height: 168px; border-radius: 50%;
+  margin: 8px auto 16px;
+  background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--surface-2) 0);
+  display: grid; place-items: center;
+}
+.ring-inner {
+  width: 136px; height: 136px; border-radius: 50%; background: var(--surface);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.ring-value { font-size: 2.25rem; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.ring-label { font-size: .75rem; color: var(--text-2); margin-top: 4px; }
+.result-title { font-size: 1.125rem; font-weight: 700; overflow-wrap: anywhere; }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px; }
+@media (min-width: 560px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+.stat { background: var(--surface-2); border-radius: 12px; padding: 12px; text-align: left; }
+.stat-value { font-size: 1.5rem; font-weight: 750; line-height: 1.2; }
+.stat-label { font-size: .8125rem; color: var(--text-2); }
+.stat.success .stat-value { color: var(--success); }
+.stat.danger .stat-value { color: var(--danger); }
+.stat.warn .stat-value { color: var(--warn); }
+.time-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--surface-2); font-size: .9375rem; }
+.time-row strong { font-size: 1.0625rem; }
+.actions-col { display: grid; gap: 10px; margin-top: 16px; }
+.note { font-size: .875rem; color: var(--text-2); text-align: center; }
+
+.review-card .review-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.review-num { font-size: .8125rem; font-weight: 700; color: var(--text-2); }
+.review-card .question-text { font-size: 1.0625rem; }
+.review-card .options { margin-top: 14px; }
+
+.history-item {
+  display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; cursor: pointer;
+}
+.history-item .grow { flex: 1; min-width: 0; }
+.history-title { font-weight: 700; overflow-wrap: anywhere; line-height: 1.35; }
+.history-item .meta { margin-top: 6px; }
+.score-badge {
+  flex: 0 0 auto; width: 60px; height: 60px; border-radius: 16px;
+  display: grid; place-items: center; font-weight: 800; font-size: 1.0625rem;
+}
+.score-badge.good { background: var(--success-soft); color: var(--success); }
+.score-badge.mid { background: var(--warn-soft); color: var(--warn); }
+.score-badge.bad { background: var(--danger-soft); color: var(--danger); }
+.chev { color: var(--text-2); flex: 0 0 auto; }
+@media (hover: hover) { .history-item:hover { border-color: var(--primary); } }
+
+/* Informacje o zestawie */
+.info-grid { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin-top: 16px; font-size: .9375rem; }
+.info-grid dt { color: var(--text-2); }
+.info-grid dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.info-desc { margin-top: 12px; color: var(--text-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* =========================================================
+   7. MODAL / TOAST / ŁADOWANIE
+   ========================================================= */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(8, 10, 22, .5);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.modal {
+  width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+  background: var(--surface); color: var(--text);
+  border-radius: 22px 22px 0 0;
+  padding: 22px 20px calc(20px + var(--safe-b));
+}
+@media (min-width: 640px) {
+  .modal-backdrop { align-items: center; padding: 24px; }
+  .modal { border-radius: 22px; padding-bottom: 22px; }
+}
+.modal h2 { font-size: 1.25rem; line-height: 1.3; overflow-wrap: anywhere; }
+.modal-text { color: var(--text-2); margin-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.modal-actions .btn { flex: 1 1 140px; min-height: 48px; }
+.error-list { margin: 12px 0 0; padding-left: 20px; font-size: .9rem; display: grid; gap: 6px; overflow-wrap: anywhere; }
+.error-list li::marker { color: var(--danger); }
+
+.toast-host {
+  position: fixed; left: 0; right: 0; z-index: 120; pointer-events: none;
+  bottom: calc(var(--tabbar-h) + 88px + var(--safe-b));
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 16px;
+}
+.toast {
+  pointer-events: auto; max-width: 520px;
+  background: var(--text); color: var(--bg);
+  padding: 12px 16px; border-radius: 12px; font-size: .9375rem; font-weight: 550;
+  box-shadow: 0 8px 24px rgba(0,0,0,.2);
+}
+.toast.error { background: var(--danger); color: #fff; }
+.loading { text-align: center; color: var(--text-2); padding: 60px 0; }
+.fatal { margin-top: 40px; }
+.fatal h2 { color: var(--danger); font-size: 1.25rem; }
+.fatal p { margin-top: 8px; color: var(--text-2); }
+</style>
+</head>
+<body>
+<div id="app" aria-live="polite"></div>
+<div class="toast-host" id="toast-host" role="status" aria-live="polite"></div>
+<!-- Celowo bez atrybutu "accept": część menedżerów plików na Androidzie (np. Huawei)
+     błędnie wyszarza pliki .json przy filtrze typu MIME. Format sprawdza walidator. -->
+<input type="file" id="file-input" class="visually-hidden" tabindex="-1" aria-hidden="true">
+
+<script>
+'use strict';
+
+/* =========================================================
+   MODUŁ: Utils — funkcje pomocnicze
+   ========================================================= */
+const Utils = {
+  uid(prefix) {
+    const rnd = (window.crypto && crypto.getRandomValues)
+      ? Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('')
+      : Math.random().toString(16).slice(2, 14);
+    return `${prefix}_${Date.now().toString(36)}_${rnd}`;
+  },
+  formatDate(iso) {
+    const d = new Date(iso);
+    if (isNaN(d)) return '—';
+    return d.toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  },
+  formatDateTime(iso) {
+    const d = new Date(iso);
+    if (isNaN(d)) return '—';
+    return d.toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  },
+  formatDuration(ms) {
+    const total = Math.max(0, Math.round((Number(ms) || 0) / 1000));
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    const pad = n => String(n).padStart(2, '0');
+    if (h > 0) return `${h} h ${pad(m)} min ${pad(s)} s`;
+    if (m > 0) return `${m} min ${pad(s)} s`;
+    return `${s} s`;
+  },
+  /** Odmiana polska: plural(5, 'pytanie', 'pytania', 'pytań') */
+  plural(n, one, few, many) {
+    const n10 = n % 10, n100 = n % 100;
+    if (n === 1) return one;
+    if (n10 >= 2 && n10 <= 4 && !(n100 >= 12 && n100 <= 14)) return few;
+    return many;
+  },
+  questionsLabel(n) { return `${n} ${Utils.plural(n, 'pytanie', 'pytania', 'pytań')}`; },
+  letter(i) { return i < 26 ? String.fromCharCode(65 + i) : String(i + 1); },
+  slugify(text) {
+    const map = { ą: 'a', ć: 'c', ę: 'e', ł: 'l', ń: 'n', ó: 'o', ś: 's', ź: 'z', ż: 'z' };
+    const s = String(text).toLowerCase().replace(/[ąćęłńóśźż]/g, c => map[c])
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+    return s || 'zestaw';
+  },
+  scoreClass(p) { return p >= 75 ? 'good' : p >= 50 ? 'mid' : 'bad'; },
+  readFileAsText(file) {
+    if (file.text) return file.text();
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result));
+      r.onerror = () => reject(r.error || new Error('Nie udało się odczytać pliku.'));
+      r.readAsText(file, 'utf-8');
+    });
+  },
+  downloadJSON(obj, filename) {
+    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  },
+  clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+};
+
+/* =========================================================
+   MODUŁ: DOM — bezpieczne budowanie elementów
+   Treści z JSON zawsze trafiają do DOM jako węzły tekstowe
+   (textContent), nigdy jako HTML.
+   ========================================================= */
+function h(tag, props, ...children) {
+  const el = document.createElement(tag);
+  if (props) {
+    for (const [key, value] of Object.entries(props)) {
+      if (value == null || value === false) continue;
+      if (key === 'class') el.className = value;
+      else if (key === 'html') el.innerHTML = value; // WYŁĄCZNIE dla stałych ikon SVG z kodu aplikacji
+      else if (key.startsWith('on') && typeof value === 'function') el.addEventListener(key.slice(2).toLowerCase(), value);
+      else if (key === 'style' && typeof value === 'object') {
+        for (const [p, v] of Object.entries(value)) {
+          if (p.startsWith('--')) el.style.setProperty(p, v); else el.style[p] = v;
+        }
+      }
+      else if (value === true) el.setAttribute(key, '');
+      else el.setAttribute(key, String(value));
+    }
+  }
+  appendChildren(el, children);
+  return el;
+}
+function appendChildren(el, children) {
+  for (const c of children.flat(Infinity)) {
+    if (c == null || c === false) continue;
+    el.appendChild(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+}
+
+const SVG_ATTR = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+const ICONS = {
+  back: `<svg ${SVG_ATTR}><path d="M15 18l-6-6 6-6"/></svg>`,
+  next: `<svg ${SVG_ATTR}><path d="M9 18l6-6-6-6"/></svg>`,
+  upload: `<svg ${SVG_ATTR}><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>`,
+  download: `<svg ${SVG_ATTR}><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>`,
+  info: `<svg ${SVG_ATTR}><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>`,
+  trash: `<svg ${SVG_ATTR}><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/></svg>`,
+  library: `<svg ${SVG_ATTR}><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h12"/><path d="M9 7h6"/></svg>`,
+  history: `<svg ${SVG_ATTR}><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+  play: `<svg ${SVG_ATTR}><path d="M7 5l11 7-11 7z"/></svg>`,
+  learn: `<svg ${SVG_ATTR}><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>`,
+  check: `<svg ${SVG_ATTR}><path d="M5 12l5 5L19 7"/></svg>`,
+  x: `<svg ${SVG_ATTR}><path d="M6 6l12 12M18 6L6 18"/></svg>`,
+  flag: `<svg ${SVG_ATTR}><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>`,
+  file: `<svg ${SVG_ATTR}><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>`,
+  plus: `<svg ${SVG_ATTR}><path d="M12 5v14M5 12h14"/></svg>`
+};
+function icon(name, cls = 'icon') { return h('span', { class: cls, html: ICONS[name] }); }
+
+/* =========================================================
+   MODUŁ: Settings — drobne ustawienia w localStorage
+   ========================================================= */
+const Settings = {
+  PREFIX: 'testy.',
+  get(key, fallback = null) {
+    try {
+      const v = localStorage.getItem(this.PREFIX + key);
+      return v === null ? fallback : JSON.parse(v);
+    } catch { return fallback; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(this.PREFIX + key, JSON.stringify(value)); } catch { /* brak dostępu – ignorujemy */ }
+  }
+};
+
+/* =========================================================
+   MODUŁ: DB — warstwa przechowywania danych (IndexedDB)
+   Magazyny: sets (zestawy), history (podejścia), session (trwający test)
+   ========================================================= */
+const DB = {
+  NAME: 'testy-egzaminacyjne',
+  VERSION: 1,
+  db: null,
+
+  open() {
+    return new Promise((resolve, reject) => {
+      if (!('indexedDB' in window) || !window.indexedDB) {
+        reject(new Error('Ta przeglądarka nie obsługuje IndexedDB, więc nie można zapisywać danych lokalnie.'));
+        return;
+      }
+      let req;
+      try { req = indexedDB.open(this.NAME, this.VERSION); }
+      catch (e) { reject(e); return; }
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains('sets')) db.createObjectStore('sets', { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('history')) db.createObjectStore('history', { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('session')) db.createObjectStore('session', { keyPath: 'key' });
+      };
+      req.onsuccess = () => {
+        this.db = req.result;
+        this.db.onversionchange = () => this.db.close();
+        resolve();
+      };
+      req.onerror = () => reject(req.error || new Error('Nie udało się otworzyć bazy danych.'));
+      req.onblocked = () => reject(new Error('Baza danych jest zablokowana przez inną kartę aplikacji. Zamknij pozostałe karty.'));
+    });
+  },
+
+  _run(store, mode, operation) {
+    return new Promise((resolve, reject) => {
+      let tx;
+      try { tx = this.db.transaction(store, mode); }
+      catch (e) { reject(e); return; }
+      let result;
+      const req = operation(tx.objectStore(store));
+      if (req) req.onsuccess = () => { result = req.result; };
+      tx.oncomplete = () => resolve(result);
+      tx.onerror = () => reject(DB._friendlyError(tx.error));
+      tx.onabort = () => reject(DB._friendlyError(tx.error));
+    });
+  },
+  _friendlyError(err) {
+    if (err && err.name === 'QuotaExceededError') return new Error('Brak miejsca w pamięci urządzenia na zapis danych.');
+    return err || new Error('Operacja na bazie danych nie powiodła się.');
+  },
+
+  get(store, key) { return this._run(store, 'readonly', s => s.get(key)); },
+  getAll(store) { return this._run(store, 'readonly', s => s.getAll()).then(r => r || []); },
+  put(store, value) { return this._run(store, 'readwrite', s => s.put(value)); },
+  delete(store, key) { return this._run(store, 'readwrite', s => s.delete(key)); },
+  clear(store) { return this._run(store, 'readwrite', s => s.clear()); }
+};
+
+/* =========================================================
+   MODUŁ: Validator — import i walidacja JSON
+   ========================================================= */
+class ValidationError extends Error {
+  constructor(errors) {
+    super(errors[0]);
+    this.name = 'ValidationError';
+    this.errors = errors;
+  }
+}
+
+const Validator = {
+  MAX_FILE_BYTES: 20 * 1024 * 1024,
+  MAX_ERRORS: 15,
+
+  parseJSON(text) {
+    if (typeof text !== 'string' || !text.trim()) throw new ValidationError(['Plik jest pusty.']);
+    try {
+      return JSON.parse(text.replace(/^﻿/, ''));
+    } catch (e) {
+      throw new ValidationError([`Plik nie zawiera poprawnego formatu JSON. Szczegóły: ${e.message}`]);
+    }
+  },
+
+  /** Zwraca znormalizowany zestaw lub rzuca ValidationError z listą błędów. */
+  validateSet(data) {
+    const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+    const isText = v => typeof v === 'string' && v.trim().length > 0;
+    const errors = [];
+
+    if (!isObj(data)) {
+      throw new ValidationError(['Plik musi zawierać obiekt JSON ({ ... }) z polami "title" oraz "questions".']);
+    }
+    if (!isText(data.title)) errors.push('Brak pola "title" (nazwa zestawu) lub pole jest puste.');
+    for (const field of ['category', 'description']) {
+      if (data[field] != null && typeof data[field] !== 'string') errors.push(`Pole "${field}" musi być tekstem.`);
+    }
+
+    const questions = [];
+    if (!Array.isArray(data.questions)) {
+      errors.push('Brak tablicy "questions" z pytaniami.');
+    } else if (data.questions.length === 0) {
+      errors.push('Tablica "questions" jest pusta – zestaw musi zawierać co najmniej jedno pytanie.');
+    } else {
+      const seenIds = new Map();
+      data.questions.forEach((q, i) => {
+        const result = this._validateQuestion(q, i, seenIds);
+        if (result.errors.length) errors.push(...result.errors);
+        else questions.push(result.question);
+      });
+    }
+
+    if (errors.length) {
+      const shown = errors.slice(0, this.MAX_ERRORS);
+      if (errors.length > this.MAX_ERRORS) shown.push(`…oraz ${errors.length - this.MAX_ERRORS} innych błędów.`);
+      throw new ValidationError(shown);
+    }
+
+    return {
+      title: data.title.trim(),
+      category: typeof data.category === 'string' ? data.category.trim() : '',
+      description: typeof data.description === 'string' ? data.description.trim() : '',
+      questions
+    };
+  },
+
+  _validateQuestion(q, i, seenIds) {
+    const errors = [];
+    const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+    const isText = v => typeof v === 'string' && v.trim().length > 0;
+    const no = i + 1;
+
+    if (!isObj(q)) return { errors: [`Pytanie nr ${no}: musi być obiektem JSON.`] };
+
+    let id = null;
+    if (typeof q.id === 'number' && Number.isFinite(q.id)) id = String(q.id);
+    else if (isText(q.id)) id = q.id.trim();
+    const label = id ? `Pytanie nr ${no} (id: "${id}")` : `Pytanie nr ${no}`;
+
+    if (id === null) errors.push(`${label}: brak pola "id" lub jest ono puste.`);
+    else if (seenIds.has(id)) errors.push(`${label}: zduplikowane id – takie samo id ma pytanie nr ${seenIds.get(id)}.`);
+    else seenIds.set(id, no);
+
+    if (!isText(q.question)) errors.push(`${label}: brak treści pytania (pole "question").`);
+
+    let answers = null;
+    if (!Array.isArray(q.answers)) {
+      errors.push(`${label}: pole "answers" musi być tablicą odpowiedzi.`);
+    } else if (q.answers.length < 2) {
+      errors.push(`${label}: pytanie musi mieć co najmniej 2 odpowiedzi.`);
+    } else {
+      const bad = [];
+      answers = q.answers.map((a, idx) => {
+        if (typeof a === 'number' && Number.isFinite(a)) return String(a);
+        if (isText(a)) return a.trim();
+        bad.push(idx + 1);
+        return null;
+      });
+      if (bad.length) {
+        errors.push(`${label}: odpowiedzi nr ${bad.join(', ')} są puste lub nie są tekstem.`);
+        answers = null;
+      }
+    }
+
+    let correct = null;
+    if (!Array.isArray(q.correctAnswers)) {
+      errors.push(`${label}: pole "correctAnswers" musi być tablicą indeksów, np. [0]. Indeksy liczymy od 0 (0 = pierwsza odpowiedź).`);
+    } else if (q.correctAnswers.length === 0) {
+      errors.push(`${label}: "correctAnswers" musi wskazywać co najmniej jedną poprawną odpowiedź.`);
+    } else if (!q.correctAnswers.every(Number.isInteger)) {
+      errors.push(`${label}: "correctAnswers" może zawierać wyłącznie liczby całkowite (indeksy od 0).`);
+    } else if (new Set(q.correctAnswers).size !== q.correctAnswers.length) {
+      errors.push(`${label}: "correctAnswers" zawiera powtórzone indeksy.`);
+    } else if (answers && q.correctAnswers.some(n => n < 0 || n >= answers.length)) {
+      errors.push(`${label}: indeks w "correctAnswers" jest poza zakresem. Dozwolone wartości: 0–${answers.length - 1}.`);
+    } else {
+      correct = [...q.correctAnswers].sort((a, b) => a - b);
+    }
+
+    if (q.explanation != null && typeof q.explanation !== 'string') {
+      errors.push(`${label}: pole "explanation" musi być tekstem.`);
+    }
+
+    let multiple;
+    if (q.multiple == null) multiple = correct ? correct.length > 1 : false;
+    else if (typeof q.multiple !== 'boolean') errors.push(`${label}: pole "multiple" musi mieć wartość true lub false.`);
+    else multiple = q.multiple;
+
+    if (multiple === false && correct && correct.length > 1) {
+      errors.push(`${label}: "multiple" ma wartość false, ale wskazano ${correct.length} poprawne odpowiedzi. Ustaw "multiple": true.`);
+    }
+
+    if (errors.length) return { errors };
+    return {
+      errors,
+      question: {
+        id,
+        question: q.question.trim(),
+        answers,
+        correctAnswers: correct,
+        explanation: typeof q.explanation === 'string' ? q.explanation.trim() : '',
+        multiple
+      }
+    };
+  }
+};
+
+/* =========================================================
+   MODUŁ: Library — zarządzanie biblioteką zestawów
+   ========================================================= */
+const Library = {
+  async list() {
+    const sets = await DB.getAll('sets');
+    return sets.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  },
+  get(id) { return DB.get('sets', id); },
+  async add(normalized) {
+    const record = { ...normalized, id: Utils.uid('set'), createdAt: new Date().toISOString() };
+    await DB.put('sets', record);
+    return record;
+  },
+  async remove(id) {
+    await DB.delete('sets', id);
+    const session = await SessionStore.load();
+    if (session && session.setId === id) await SessionStore.clear();
+  },
+  /** Obiekt w formacie identycznym z formatem importu. */
+  toExportObject(set) {
+    return {
+      title: set.title,
+      category: set.category,
+      description: set.description,
+      questions: set.questions.map(q => {
+        const out = { id: q.id, question: q.question, answers: q.answers, correctAnswers: q.correctAnswers };
+        if (q.explanation) out.explanation = q.explanation;
+        out.multiple = q.multiple;
+        return out;
+      })
+    };
+  },
+  /** Zwraca true, jeśli plik został zapisany/udostępniony; false, gdy użytkownik anulował. */
+  async exportToFile(set) {
+    const filename = `${Utils.slugify(set.title)}.json`;
+    const data = this.toExportObject(set);
+    if (Native.isNative()) return Native.shareJSON(data, filename);
+    Utils.downloadJSON(data, filename);
+    return true;
+  }
+};
+
+/* =========================================================
+   MODUŁ: Native — integracja z aplikacją Android (Capacitor)
+   W przeglądarce nie jest używany. W APK pobieranie plików przez
+   <a download> nie działa, więc eksport zapisuje plik tymczasowo
+   i otwiera systemowe okno „Udostępnij” (Zapisz w Plikach, Dysk, e-mail…).
+   ========================================================= */
+const Native = {
+  isNative() {
+    return !!(window.Capacitor && typeof Capacitor.isNativePlatform === 'function' && Capacitor.isNativePlatform());
+  },
+  plugin(name) {
+    return window.Capacitor && Capacitor.Plugins ? Capacitor.Plugins[name] : null;
+  },
+  async shareJSON(obj, filename) {
+    const fs = this.plugin('Filesystem');
+    const share = this.plugin('Share');
+    if (!fs || !share) throw new Error('Eksport jest niedostępny: brak wtyczek Filesystem/Share w aplikacji.');
+    const written = await fs.writeFile({
+      path: filename,
+      data: JSON.stringify(obj, null, 2),
+      directory: 'CACHE',
+      encoding: 'utf8'
+    });
+    try {
+      await share.share({ title: filename, files: [written.uri], dialogTitle: 'Zapisz lub udostępnij zestaw' });
+      return true;
+    } catch (err) {
+      if (/cancel/i.test(String(err && err.message))) return false; // użytkownik zamknął okno
+      throw err;
+    }
+  }
+};
+
+/* =========================================================
+   MODUŁ: Importer — odczyt pliku + walidacja + zapis
+   ========================================================= */
+const Importer = {
+  async importFile(file) {
+    if (!file) throw new ValidationError(['Nie wybrano pliku.']);
+    if (file.size === 0) throw new ValidationError(['Wybrany plik jest pusty.']);
+    if (file.size > Validator.MAX_FILE_BYTES) {
+      throw new ValidationError([`Plik jest zbyt duży (${(file.size / 1048576).toFixed(1)} MB). Maksymalny rozmiar to ${Validator.MAX_FILE_BYTES / 1048576} MB.`]);
+    }
+    let text;
+    try { text = await Utils.readFileAsText(file); }
+    catch { throw new ValidationError(['Nie udało się odczytać pliku.']); }
+    return this.importText(text);
+  },
+  async importText(text) {
+    const data = Validator.parseJSON(text);
+    const normalized = Validator.validateSet(data);
+    return Library.add(normalized);
+  }
+};
+
+/* =========================================================
+   MODUŁ: Scoring — obliczanie wyników
+   Pytanie jest poprawne tylko wtedy, gdy zaznaczono dokładnie
+   wszystkie poprawne odpowiedzi i żadnej błędnej.
+   ========================================================= */
+const Scoring = {
+  isAnswered(selected) { return Array.isArray(selected) && selected.length > 0; },
+  isCorrect(question, selected) {
+    if (!this.isAnswered(selected)) return false;
+    if (selected.length !== question.correctAnswers.length) return false;
+    return question.correctAnswers.every(i => selected.includes(i));
+  },
+  status(question, selected) {
+    if (!this.isAnswered(selected)) return 'unanswered';
+    return this.isCorrect(question, selected) ? 'correct' : 'wrong';
+  },
+  evaluate(questions, answers) {
+    const items = questions.map(q => {
+      const selected = answers[q.id] || [];
+      return { question: q, selected, status: this.status(q, selected) };
+    });
+    const total = items.length;
+    const correct = items.filter(i => i.status === 'correct').length;
+    const wrong = items.filter(i => i.status === 'wrong').length;
+    const unanswered = total - correct - wrong;
+    const percent = total ? Math.round((correct / total) * 100) : 0;
+    return { total, correct, wrong, unanswered, percent, items };
+  }
+};
+
+/* =========================================================
+   MODUŁ: QuizSession — logika rozwiązywania testu
+   Stan (state) jest zwykłym obiektem, który można zapisać w bazie.
+   ========================================================= */
+class QuizSession {
+  static MODES = { exam: 'Tryb egzaminu', learn: 'Tryb nauki' };
+
+  static createState(set, mode) {
+    return {
+      key: 'active',
+      setId: set.id,
+      setTitle: set.title,
+      mode: mode === 'learn' ? 'learn' : 'exam',
+      questionIds: set.questions.map(q => q.id),
+      answers: {},     // { [questionId]: [indeksy zaznaczonych odpowiedzi] }
+      checked: {},     // tryb nauki: { [questionId]: true } – pytania sprawdzone
+      current: 0,
+      startedAt: new Date().toISOString(),
+      elapsedMs: 0,
+      resumedAt: null
+    };
+  }
+
+  constructor(state, set) {
+    this.state = state;
+    this.set = set;
+    const byId = new Map(set.questions.map(q => [q.id, q]));
+    this.questions = state.questionIds.map(id => byId.get(id)).filter(Boolean);
+    if (!this.questions.length) throw new Error('Zestaw nie zawiera pytań.');
+    this.state.current = Math.min(Math.max(0, state.current | 0), this.questions.length - 1);
+  }
+
+  get total() { return this.questions.length; }
+  get index() { return this.state.current; }
+  get question() { return this.questions[this.state.current]; }
+  get mode() { return this.state.mode; }
+  get isLearn() { return this.state.mode === 'learn'; }
+  get isFirst() { return this.index === 0; }
+  get isLast() { return this.index === this.total - 1; }
+
+  selected(q = this.question) { return this.state.answers[q.id] || []; }
+  isAnswered(q = this.question) { return Scoring.isAnswered(this.selected(q)); }
+  isChecked(q = this.question) { return !!this.state.checked[q.id]; }
+  get answeredCount() { return this.questions.filter(q => this.isAnswered(q)).length; }
+  get unansweredCount() { return this.total - this.answeredCount; }
+
+  toggle(answerIndex) {
+    const q = this.question;
+    if (this.isChecked(q)) return false; // w trybie nauki po sprawdzeniu odpowiedź jest zablokowana
+    if (answerIndex < 0 || answerIndex >= q.answers.length) return false;
+    const current = this.selected(q);
+    let next;
+    if (q.multiple) {
+      next = current.includes(answerIndex)
+        ? current.filter(i => i !== answerIndex)
+        : [...current, answerIndex].sort((a, b) => a - b);
+    } else {
+      next = current.includes(answerIndex) ? [] : [answerIndex]; // ponowne dotknięcie odznacza
+    }
+    if (next.length) this.state.answers[q.id] = next;
+    else delete this.state.answers[q.id];
+    return true;
+  }
+
+  check() {
+    if (!this.isLearn || !this.isAnswered()) return false;
+    this.state.checked[this.question.id] = true;
+    return true;
+  }
+
+  goTo(i) {
+    if (i < 0 || i >= this.total || i === this.index) return false;
+    this.state.current = i;
+    return true;
+  }
+  next() { return this.goTo(this.index + 1); }
+  prev() { return this.goTo(this.index - 1); }
+
+  /* --- pomiar czasu (liczony tylko, gdy ekran testu jest aktywny) --- */
+  _commitTime() {
+    if (this.state.resumedAt != null) {
+      const now = Date.now();
+      this.state.elapsedMs += Math.max(0, now - this.state.resumedAt);
+      this.state.resumedAt = now;
+    }
+  }
+  pause() { this._commitTime(); this.state.resumedAt = null; }
+  resume() { if (this.state.resumedAt == null) this.state.resumedAt = Date.now(); }
+  elapsedMs() {
+    return this.state.elapsedMs + (this.state.resumedAt != null ? Math.max(0, Date.now() - this.state.resumedAt) : 0);
+  }
+  snapshot() {
+    this._commitTime();
+    const copy = Utils.clone(this.state);
+    copy.resumedAt = null;
+    return copy;
+  }
+  evaluate() { return Scoring.evaluate(this.questions, this.state.answers); }
+}
+
+/* =========================================================
+   MODUŁ: SessionStore — zapis trwającego testu (odporność na odświeżenie)
+   ========================================================= */
+const SessionStore = {
+  load() { return DB.get('session', 'active'); },
+  save(state) { return DB.put('session', state); },
+  clear() { return DB.delete('session', 'active'); }
+};
+
+/* =========================================================
+   MODUŁ: HistoryRepo — historia podejść
+   ========================================================= */
+const HistoryRepo = {
+  async list() {
+    const all = await DB.getAll('history');
+    return all.sort((a, b) => String(b.finishedAt).localeCompare(String(a.finishedAt)));
+  },
+  get(id) { return DB.get('history', id); },
+  async add(session, result) {
+    const attempt = {
+      id: Utils.uid('att'),
+      setId: session.state.setId,
+      setTitle: session.state.setTitle,
+      mode: session.mode,
+      startedAt: session.state.startedAt,
+      finishedAt: new Date().toISOString(),
+      durationMs: session.elapsedMs(),
+      total: result.total,
+      correct: result.correct,
+      wrong: result.wrong,
+      unanswered: result.unanswered,
+      percent: result.percent,
+      questionIds: session.questions.map(q => q.id),
+      answers: Utils.clone(session.state.answers)
+    };
+    await DB.put('history', attempt);
+    return attempt;
+  },
+  clear() { return DB.clear('history'); }
+};
+
+/* =========================================================
+   MODUŁ: QuizController — koordynacja testu (sesja + zapis + historia)
+   ========================================================= */
+const QuizController = {
+  active: null,
+
+  async start(setId, mode) {
+    const existing = this.active ? this.active.state : await SessionStore.load();
+    if (existing) {
+      const ok = await Modal.confirm({
+        title: 'Masz niedokończony test',
+        message: `Test „${existing.setTitle}” nie został zakończony. Rozpoczęcie nowego testu spowoduje jego porzucenie (bez zapisu wyniku).`,
+        confirmText: 'Rozpocznij nowy',
+        cancelText: 'Anuluj',
+        danger: true
+      });
+      if (!ok) return;
+    }
+    const set = await Library.get(setId);
+    if (!set) { Toast.show('Nie znaleziono zestawu.', 'error'); return; }
+    const session = new QuizSession(QuizSession.createState(set, mode), set);
+    this.active = session;
+    await SessionStore.save(session.snapshot());
+    Router.go('/quiz');
+  },
+
+  /** Przywraca test z bazy (np. po odświeżeniu strony). */
+  async restore() {
+    if (this.active) return this.active;
+    const state = await SessionStore.load();
+    if (!state) return null;
+    const set = await Library.get(state.setId);
+    if (!set) { await SessionStore.clear(); return null; }
+    try {
+      state.resumedAt = null;
+      this.active = new QuizSession(state, set);
+      return this.active;
+    } catch {
+      await SessionStore.clear();
+      return null;
+    }
+  },
+
+  persist() {
+    if (!this.active) return Promise.resolve();
+    return SessionStore.save(this.active.snapshot()).catch(err => {
+      console.error(err);
+      Toast.show('Nie udało się zapisać postępu testu: ' + err.message, 'error');
+    });
+  },
+
+  pause() {
+    if (!this.active) return;
+    this.active.pause();
+    this.persist();
+  },
+
+  async finish() {
+    const session = this.active;
+    if (!session) return;
+    session.pause();
+    const result = session.evaluate();
+    const attempt = await HistoryRepo.add(session, result);
+    await SessionStore.clear();
+    this.active = null;
+    Router.replace('/result/' + attempt.id);
+  },
+
+  async abandon() {
+    this.active = null;
+    await SessionStore.clear();
+  }
+};
+
+/* =========================================================
+   MODUŁ: UI — modal i powiadomienia
+   ========================================================= */
+const Modal = {
+  stack: [],
+  open({ title, body, actions = [], onClose }) {
+    const prevFocus = document.activeElement;
+    const backdrop = h('div', { class: 'modal-backdrop' });
+    const titleId = Utils.uid('mt');
+    const dialog = h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': titleId });
+    const entry = { backdrop, onClose, prevFocus };
+    const close = (value) => {
+      const idx = this.stack.indexOf(entry);
+      if (idx === -1) return;
+      this.stack.splice(idx, 1);
+      backdrop.remove();
+      if (prevFocus && prevFocus.focus && document.contains(prevFocus)) prevFocus.focus();
+      if (onClose) onClose(value);
+    };
+    entry.close = close;
+    appendChildren(dialog, [
+      h('h2', { id: titleId }, title),
+      body || null,
+      actions.length ? h('div', { class: 'modal-actions' },
+        actions.map(a => h('button', {
+          class: `btn ${a.variant || 'btn-ghost'}`, type: 'button',
+          onclick: () => { if (a.onClick) a.onClick(); close(a.value); }
+        }, a.icon ? icon(a.icon) : null, a.label))
+      ) : null
+    ]);
+    backdrop.appendChild(dialog);
+    backdrop.addEventListener('click', e => { if (e.target === backdrop) close(undefined); });
+    document.body.appendChild(backdrop);
+    this.stack.push(entry);
+    const focusTarget = dialog.querySelector('.modal-actions .btn:last-child') || dialog;
+    if (focusTarget === dialog) dialog.setAttribute('tabindex', '-1');
+    focusTarget.focus({ preventScroll: true });
+    return close;
+  },
+  confirm({ title, message, confirmText = 'OK', cancelText = 'Anuluj', danger = false }) {
+    return new Promise(resolve => {
+      this.open({
+        title,
+        body: message ? h('p', { class: 'modal-text' }, message) : null,
+        actions: [
+          { label: cancelText, variant: 'btn-ghost', value: false },
+          { label: confirmText, variant: danger ? 'btn-danger' : 'btn-primary', value: true }
+        ],
+        onClose: v => resolve(v === true)
+      });
+    });
+  },
+  closeAll() { [...this.stack].reverse().forEach(e => e.close(undefined)); }
+};
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && Modal.stack.length) Modal.stack[Modal.stack.length - 1].close(undefined);
+});
+
+const Toast = {
+  show(message, type = 'info', ms = 3200) {
+    const host = document.getElementById('toast-host');
+    const el = h('div', { class: `toast ${type === 'error' ? 'error' : ''}` }, message);
+    host.appendChild(el);
+    setTimeout(() => el.remove(), ms);
+  }
+};
+
+/* =========================================================
+   MODUŁ: Router — prosta nawigacja oparta o #hash
+   (działa z przyciskiem „wstecz” w przeglądarce i na Androidzie)
+   ========================================================= */
+const Router = {
+  internalNavs: 0,
+  parse() {
+    const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+    return { name: parts[0] || 'library', param: parts[1] || null };
+  },
+  go(path) {
+    const target = '#' + path;
+    if (location.hash === target) App.render();
+    else { this.internalNavs++; location.hash = path; }
+  },
+  replace(path) {
+    history.replaceState(null, '', '#' + path);
+    App.render();
+  },
+  back(fallback = '/') {
+    if (this.internalNavs > 0) { this.internalNavs--; history.back(); }
+    else this.replace(fallback);
+  }
+};
+
+/* =========================================================
+   MODUŁ: Views — renderowanie ekranów
+   ========================================================= */
+const Views = {
+  /* ---------- wspólne ---------- */
+  tabbar(active) {
+    const tab = (name, path, ic, label) => h('button', {
+      class: `tab ${active === name ? 'active' : ''}`, type: 'button',
+      'aria-current': active === name ? 'page' : null,
+      onclick: () => { if (active !== name) Router.go(path); }
+    }, icon(ic), label);
+    return h('nav', { class: 'tabbar', 'aria-label': 'Nawigacja główna' },
+      h('div', { class: 'tabbar-inner' },
+        tab('library', '/', 'library', 'Biblioteka'),
+        tab('history', '/history', 'history', 'Historia')
+      )
+    );
+  },
+  backButton(fallback) {
+    return h('button', { class: 'btn btn-ghost btn-icon', type: 'button', 'aria-label': 'Wstecz', onclick: () => Router.back(fallback) }, icon('back'));
+  },
+  empty({ iconName, title, text, actions = [] }) {
+    return h('div', { class: 'empty card' },
+      h('div', { class: 'empty-icon', html: ICONS[iconName] }),
+      h('h2', null, title),
+      text ? h('p', null, text) : null,
+      actions
+    );
+  },
+
+  /* ---------- BIBLIOTEKA ---------- */
+  async library(root) {
+    const [sets, sessionState] = await Promise.all([Library.list(), SessionStore.load()]);
+    const screen = h('main', { class: 'screen' });
+
+    screen.appendChild(h('header', { class: 'page-header' },
+      h('div', { class: 'grow' },
+        h('h1', { class: 'page-title' }, 'Biblioteka'),
+        h('p', { class: 'page-sub' }, sets.length ? `${sets.length} ${Utils.plural(sets.length, 'zestaw', 'zestawy', 'zestawów')}` : 'Zaimportuj pierwszy zestaw pytań')
+      )
+    ));
+
+    // Niedokończony test
+    if (sessionState && sets.some(s => s.id === sessionState.setId)) {
+      const answered = Object.values(sessionState.answers || {}).filter(a => a && a.length).length;
+      const total = sessionState.questionIds.length;
+      screen.appendChild(h('section', { class: 'banner', 'aria-label': 'Niedokończony test' },
+        h('div', null,
+          h('div', { class: 'banner-title' }, `Niedokończony test: ${sessionState.setTitle}`),
+          h('div', { class: 'meta' },
+            h('span', null, QuizSession.MODES[sessionState.mode]),
+            h('span', null, `Pytanie ${Math.min(sessionState.current + 1, total)} z ${total}`),
+            h('span', null, `Odpowiedziano: ${answered}/${total}`)
+          )
+        ),
+        h('div', { class: 'banner-actions' },
+          h('button', { class: 'btn btn-primary', type: 'button', onclick: () => Router.go('/quiz') }, icon('play'), 'Kontynuuj'),
+          h('button', {
+            class: 'btn btn-ghost', type: 'button', onclick: async () => {
+              const ok = await Modal.confirm({ title: 'Porzucić test?', message: 'Postęp tego testu zostanie usunięty, a wynik nie trafi do historii.', confirmText: 'Porzuć', danger: true });
+              if (ok) { await QuizController.abandon(); App.render(); }
+            }
+          }, 'Porzuć')
+        )
+      ));
+    }
+
+    if (!sets.length) {
+      screen.appendChild(this.empty({
+        iconName: 'file',
+        title: 'Brak zestawów',
+        text: 'Zaimportuj plik JSON z pytaniami albo dodaj przykładowy zestaw, aby wypróbować aplikację.',
+        actions: [
+          h('button', { class: 'btn btn-primary', type: 'button', onclick: () => App.pickFile() }, icon('upload'), 'Importuj JSON'),
+          h('button', { class: 'btn btn-secondary', type: 'button', onclick: () => App.addSample() }, icon('plus'), 'Dodaj przykładowy zestaw')
+        ]
+      }));
+    } else {
+      screen.appendChild(h('div', { class: 'list' }, sets.map(set => this.setCard(set))));
+    }
+
+    root.replaceChildren(
+      screen,
+      h('button', { class: 'btn btn-primary fab', type: 'button', onclick: () => App.pickFile() }, icon('upload'), 'Importuj JSON'),
+      this.tabbar('library')
+    );
+  },
+
+  setCard(set) {
+    const count = set.questions.length;
+    return h('article', { class: 'card set-card' },
+      h('div', { class: 'set-card-top' },
+        h('div', { class: 'grow' },
+          set.category ? h('span', { class: 'chip' }, set.category) : h('span', { class: 'chip neutral' }, 'Bez kategorii')
+        ),
+        h('button', { class: 'btn btn-plain btn-icon', type: 'button', 'aria-label': `Informacje o zestawie ${set.title}`, title: 'Informacje o zestawie', onclick: () => this.setInfo(set) }, icon('info')),
+        h('button', { class: 'btn btn-plain danger btn-icon', type: 'button', 'aria-label': `Usuń zestaw ${set.title}`, title: 'Usuń zestaw', onclick: () => App.deleteSet(set) }, icon('trash'))
+      ),
+      h('h3', null, set.title),
+      set.description ? h('p', { class: 'set-desc' }, set.description) : null,
+      h('div', { class: 'meta' },
+        h('span', null, Utils.questionsLabel(count)),
+        h('span', null, `Dodano ${Utils.formatDate(set.createdAt)}`)
+      ),
+      h('div', { class: 'card-actions' },
+        h('button', { class: 'btn btn-primary', type: 'button', title: 'Test egzaminacyjny – wynik po zakończeniu', onclick: () => App.safe(() => QuizController.start(set.id, 'exam')) }, icon('play'), 'Rozpocznij test'),
+        h('button', { class: 'btn btn-secondary', type: 'button', title: 'Rozwiązywanie z natychmiastowym sprawdzaniem odpowiedzi', onclick: () => App.safe(() => QuizController.start(set.id, 'learn')) }, icon('learn'), 'Tryb nauki')
+      )
+    );
+  },
+
+  setInfo(set) {
+    const multi = set.questions.filter(q => q.multiple).length;
+    const withExpl = set.questions.filter(q => q.explanation).length;
+    const row = (k, v) => [h('dt', null, k), h('dd', null, v)];
+    Modal.open({
+      title: set.title,
+      body: h('div', null,
+        set.description ? h('p', { class: 'info-desc' }, set.description) : null,
+        h('dl', { class: 'info-grid' },
+          row('Kategoria', set.category || '—'),
+          row('Liczba pytań', String(set.questions.length)),
+          row('Jednokrotny wybór', String(set.questions.length - multi)),
+          row('Wielokrotny wybór', String(multi)),
+          row('Z wyjaśnieniem', String(withExpl)),
+          row('Data dodania', Utils.formatDateTime(set.createdAt))
+        )
+      ),
+      actions: [
+        { label: 'Zamknij', variant: 'btn-ghost' },
+        { label: 'Eksportuj JSON', variant: 'btn-secondary', icon: 'download', onClick: () => App.safe(async () => { if (await Library.exportToFile(set)) Toast.show('Wyeksportowano plik JSON.'); }) }
+      ]
+    });
+  },
+
+  /* ---------- TEST ---------- */
+  async quiz(root) {
+    const session = await QuizController.restore();
+    if (!session) { Router.replace('/'); return; }
+    if (document.visibilityState === 'visible') session.resume();
+    this.drawQuiz(root, session, true);
+  },
+
+  drawQuiz(root, session, scrollTop) {
+    const q = session.question;
+    const selected = session.selected();
+    const checked = session.isChecked();
+    const answered = session.answeredCount;
+    const redraw = (toTop = false) => { QuizController.persist(); this.drawQuiz(root, session, toTop); };
+
+    const finish = async () => {
+      const left = session.unansweredCount;
+      if (left > 0) {
+        const ok = await Modal.confirm({
+          title: 'Zakończyć test?',
+          message: `Pozostało ${left} ${Utils.plural(left, 'pytanie', 'pytania', 'pytań')} bez odpowiedzi. Pytania bez odpowiedzi zostaną policzone jako nierozwiązane.`,
+          confirmText: 'Zakończ test',
+          cancelText: 'Wróć do testu'
+        });
+        if (!ok) return;
+      }
+      App.safe(() => QuizController.finish());
+    };
+
+    // Pasek numerów pytań
+    const strip = h('div', { class: 'qstrip', role: 'list', 'aria-label': 'Lista pytań' },
+      session.questions.map((qq, i) => {
+        let cls = 'qdot';
+        let state = 'bez odpowiedzi';
+        if (session.isLearn && session.isChecked(qq)) {
+          const ok = Scoring.isCorrect(qq, session.selected(qq));
+          cls += ok ? ' correct' : ' wrong';
+          state = ok ? 'poprawna' : 'błędna';
+        } else if (session.isAnswered(qq)) { cls += ' answered'; state = 'udzielono odpowiedzi'; }
+        if (i === session.index) cls += ' current';
+        return h('button', {
+          class: cls, type: 'button', role: 'listitem',
+          'aria-label': `Pytanie ${i + 1}: ${state}`,
+          'aria-current': i === session.index ? 'step' : null,
+          onclick: () => { if (session.goTo(i)) redraw(true); }
+        }, String(i + 1));
+      })
+    );
+
+    const top = h('header', { class: 'quiz-top' },
+      h('div', { class: 'quiz-bar' },
+        h('button', { class: 'btn btn-ghost btn-icon', type: 'button', 'aria-label': 'Wróć do biblioteki (postęp zostanie zapisany)', onclick: () => Router.go('/') }, icon('back')),
+        h('div', { class: 'grow' },
+          h('div', { class: 'quiz-set-title' }, session.state.setTitle),
+          h('div', { class: 'quiz-mode' }, QuizSession.MODES[session.mode])
+        ),
+        h('button', { class: 'btn btn-secondary', type: 'button', onclick: finish }, icon('flag'), 'Zakończ test')
+      ),
+      h('div', { class: 'quiz-status' },
+        h('strong', null, `Pytanie ${session.index + 1} z ${session.total}`),
+        h('span', null, `Odpowiedziano: ${answered}/${session.total}`)
+      ),
+      h('div', { class: 'progress', role: 'progressbar', 'aria-label': 'Postęp odpowiedzi', 'aria-valuemin': '0', 'aria-valuemax': String(session.total), 'aria-valuenow': String(answered) },
+        h('span', { style: { width: `${(answered / session.total) * 100}%` } })
+      ),
+      strip,
+      h('div', { class: 'legend', 'aria-hidden': 'true' },
+        h('span', null, h('i', { class: 'a' }), 'z odpowiedzią'),
+        h('span', null, h('i'), 'bez odpowiedzi')
+      )
+    );
+
+    // Odpowiedzi
+    const options = h('div', {
+      class: `options ${q.multiple ? 'multi' : ''}`,
+      role: q.multiple ? 'group' : 'radiogroup',
+      'aria-label': 'Odpowiedzi'
+    }, q.answers.map((text, i) => {
+      const isSel = selected.includes(i);
+      const isCor = q.correctAnswers.includes(i);
+      let cls = 'option';
+      let tag = null;
+      if (checked) {
+        if (isCor && isSel) { cls += ' is-correct'; tag = h('span', { class: 'chip success' }, 'Twoja odpowiedź · poprawna'); }
+        else if (isCor) { cls += ' is-missed'; tag = h('span', { class: 'chip success' }, 'Poprawna odpowiedź'); }
+        else if (isSel) { cls += ' is-wrong'; tag = h('span', { class: 'chip danger' }, 'Twoja odpowiedź · błędna'); }
+      } else if (isSel) cls += ' selected';
+      return h('button', {
+        class: cls, type: 'button',
+        role: q.multiple ? 'checkbox' : 'radio',
+        'aria-checked': String(isSel),
+        disabled: checked,
+        onclick: () => { if (session.toggle(i)) redraw(false); }
+      },
+        h('span', { class: 'option-key' }, Utils.letter(i)),
+        h('span', { class: 'option-body' },
+          h('span', { class: 'option-text' }, text),
+          tag ? h('span', { class: 'option-tags' }, tag) : null
+        )
+      );
+    }));
+
+    // Tryb nauki: sprawdzanie i informacja zwrotna
+    let learnBlock = null;
+    if (session.isLearn) {
+      if (checked) {
+        const ok = Scoring.isCorrect(q, selected);
+        learnBlock = h('div', { class: `feedback ${ok ? 'ok' : 'bad'}` },
+          h('div', { class: 'feedback-title' }, icon(ok ? 'check' : 'x'), ok ? 'Dobra odpowiedź' : 'Błędna odpowiedź'),
+          q.explanation ? h('div', { class: 'explanation' }, h('span', { class: 'explanation-label' }, 'Wyjaśnienie'), q.explanation) : null
+        );
+      } else {
+        learnBlock = h('button', {
+          class: 'btn btn-secondary btn-block btn-lg', type: 'button', style: { marginTop: '16px' },
+          disabled: selected.length === 0,
+          onclick: () => {
+            if (!session.check()) return;
+            redraw(false);
+            const fb = root.querySelector('.feedback');
+            if (fb) fb.scrollIntoView({ block: 'nearest' });
+          }
+        }, icon('check'), 'Sprawdź odpowiedź');
+      }
+    }
+
+    const card = h('section', { class: 'card question-card', 'aria-labelledby': 'qtext' },
+      h('span', { class: `chip ${q.multiple ? 'warn' : 'neutral'}` }, q.multiple ? 'Wielokrotny wybór' : 'Jednokrotny wybór'),
+      h('h2', { class: 'question-text', id: 'qtext' }, q.question),
+      options,
+      h('p', { class: 'hint' }, q.multiple
+        ? 'Zaznacz wszystkie poprawne odpowiedzi. Ponowne dotknięcie odznacza odpowiedź.'
+        : 'Wybierz jedną odpowiedź. Ponowne dotknięcie odznacza odpowiedź.'),
+      learnBlock
+    );
+
+    const bottom = h('nav', { class: 'bottom-bar', 'aria-label': 'Nawigacja między pytaniami' },
+      h('div', { class: 'bottom-bar-inner' },
+        h('button', { class: 'btn btn-ghost', type: 'button', disabled: session.isFirst, onclick: () => { if (session.prev()) redraw(true); } }, icon('back'), 'Poprzednie'),
+        session.isLast
+          ? h('button', { class: 'btn btn-primary', type: 'button', onclick: finish }, 'Zakończ test', icon('flag'))
+          : h('button', { class: 'btn btn-primary', type: 'button', onclick: () => { if (session.next()) redraw(true); } }, 'Następne', icon('next'))
+      )
+    );
+
+    root.replaceChildren(h('main', { class: 'screen quiz' }, top, card), bottom);
+
+    // Przewiń pasek numerów tak, by bieżące pytanie było widoczne
+    const cur = strip.children[session.index];
+    if (cur) strip.scrollLeft = cur.offsetLeft - strip.clientWidth / 2 + cur.offsetWidth / 2;
+    if (scrollTop) window.scrollTo(0, 0);
+  },
+
+  /* ---------- WYNIK ---------- */
+  async result(root, attemptId) {
+    const attempt = attemptId ? await HistoryRepo.get(attemptId) : null;
+    if (!attempt) { Router.replace('/history'); Toast.show('Nie znaleziono wyniku.', 'error'); return; }
+    const set = await Library.get(attempt.setId);
+    const reviewable = set && attempt.questionIds.every(id => set.questions.some(q => q.id === id));
+    const color = { good: 'var(--success)', mid: 'var(--warn)', bad: 'var(--danger)' }[Utils.scoreClass(attempt.percent)];
+
+    const screen = h('main', { class: 'screen no-tabbar' },
+      h('header', { class: 'page-header' },
+        this.backButton('/history'),
+        h('div', { class: 'grow' }, h('h1', { class: 'page-title' }, 'Wynik testu'))
+      ),
+      h('section', { class: 'card result-head' },
+        h('div', { class: 'ring', style: { '--p': String(attempt.percent), '--c': color }, role: 'img', 'aria-label': `Wynik ${attempt.percent}%` },
+          h('div', { class: 'ring-inner' },
+            h('div', { class: 'ring-value' }, `${attempt.percent}%`),
+            h('div', { class: 'ring-label' }, 'wynik')
+          )
+        ),
+        h('h2', { class: 'result-title' }, attempt.setTitle),
+        h('div', { class: 'meta', style: { justifyContent: 'center', marginTop: '6px' } },
+          h('span', null, QuizSession.MODES[attempt.mode] || ''),
+          h('span', null, Utils.formatDateTime(attempt.finishedAt))
+        ),
+        h('div', { class: 'stats' },
+          this.stat('Wszystkie pytania', attempt.total, ''),
+          this.stat('Poprawne', attempt.correct, 'success'),
+          this.stat('Błędne', attempt.wrong, 'danger'),
+          this.stat('Bez odpowiedzi', attempt.unanswered, 'warn')
+        ),
+        h('div', { class: 'time-row' }, h('span', null, 'Czas rozwiązywania'), h('strong', null, Utils.formatDuration(attempt.durationMs)))
+      ),
+      h('div', { class: 'actions-col' },
+        h('button', { class: 'btn btn-primary btn-lg', type: 'button', disabled: !reviewable, onclick: () => Router.go('/review/' + attempt.id) }, 'Przejrzyj odpowiedzi'),
+        !reviewable ? h('p', { class: 'note' }, 'Przegląd odpowiedzi jest niedostępny, ponieważ zestaw został usunięty z biblioteki.') : null,
+        set ? h('button', { class: 'btn btn-secondary btn-lg', type: 'button', onclick: () => App.safe(() => QuizController.start(set.id, attempt.mode)) }, 'Rozwiąż ponownie') : null,
+        h('button', { class: 'btn btn-ghost btn-lg', type: 'button', onclick: () => Router.go('/') }, 'Wróć do biblioteki')
+      )
+    );
+    root.replaceChildren(screen);
+    window.scrollTo(0, 0);
+  },
+
+  stat(label, value, cls) {
+    return h('div', { class: `stat ${cls}` }, h('div', { class: 'stat-value' }, String(value)), h('div', { class: 'stat-label' }, label));
+  },
+
+  /* ---------- PRZEGLĄD ODPOWIEDZI ---------- */
+  async review(root, attemptId) {
+    const attempt = attemptId ? await HistoryRepo.get(attemptId) : null;
+    const set = attempt ? await Library.get(attempt.setId) : null;
+    if (!attempt || !set) {
+      Toast.show('Przegląd jest niedostępny – brak wyniku lub zestawu.', 'error');
+      Router.replace(attempt ? '/result/' + attempt.id : '/history');
+      return;
+    }
+    const byId = new Map(set.questions.map(q => [q.id, q]));
+    const questions = attempt.questionIds.map(id => byId.get(id)).filter(Boolean);
+    const result = Scoring.evaluate(questions, attempt.answers || {});
+
+    const statusChip = {
+      correct: () => h('span', { class: 'chip success' }, '✓ Poprawna'),
+      wrong: () => h('span', { class: 'chip danger' }, '✗ Błędna'),
+      unanswered: () => h('span', { class: 'chip warn' }, 'Brak odpowiedzi')
+    };
+
+    const cards = result.items.map((item, idx) => {
+      const q = item.question;
+      return h('article', { class: 'card review-card' },
+        h('div', { class: 'review-head' },
+          h('span', { class: 'review-num' }, `Pytanie ${idx + 1} z ${result.total}${q.multiple ? ' · wielokrotny wybór' : ''}`),
+          statusChip[item.status]()
+        ),
+        h('h2', { class: 'question-text' }, q.question),
+        h('div', { class: `options ${q.multiple ? 'multi' : ''}` }, q.answers.map((text, i) => {
+          const isSel = item.selected.includes(i);
+          const isCor = q.correctAnswers.includes(i);
+          let cls = 'option';
+          const tags = [];
+          if (isCor && isSel) { cls += ' is-correct'; tags.push(h('span', { class: 'chip success' }, 'Twoja odpowiedź'), h('span', { class: 'chip success' }, 'Poprawna')); }
+          else if (isCor) { cls += ' is-missed'; tags.push(h('span', { class: 'chip success' }, 'Poprawna odpowiedź')); }
+          else if (isSel) { cls += ' is-wrong'; tags.push(h('span', { class: 'chip danger' }, 'Twoja odpowiedź')); }
+          return h('div', { class: cls },
+            h('span', { class: 'option-key' }, Utils.letter(i)),
+            h('span', { class: 'option-body' },
+              h('span', { class: 'option-text' }, text),
+              tags.length ? h('span', { class: 'option-tags' }, tags) : null
+            )
+          );
+        })),
+        q.explanation ? h('div', { class: 'explanation' }, h('span', { class: 'explanation-label' }, 'Wyjaśnienie'), q.explanation) : null
+      );
+    });
+
+    root.replaceChildren(h('main', { class: 'screen no-tabbar' },
+      h('header', { class: 'page-header' },
+        this.backButton('/result/' + attempt.id),
+        h('div', { class: 'grow' },
+          h('h1', { class: 'page-title' }, 'Przegląd odpowiedzi'),
+          h('p', { class: 'page-sub' }, `${attempt.setTitle} · ${result.correct}/${result.total} poprawnych`)
+        )
+      ),
+      h('div', { class: 'list' }, cards)
+    ));
+    window.scrollTo(0, 0);
+  },
+
+  /* ---------- HISTORIA ---------- */
+  async history(root) {
+    const attempts = await HistoryRepo.list();
+    const screen = h('main', { class: 'screen' },
+      h('header', { class: 'page-header' },
+        h('div', { class: 'grow' },
+          h('h1', { class: 'page-title' }, 'Historia'),
+          h('p', { class: 'page-sub' }, attempts.length ? `${attempts.length} ${Utils.plural(attempts.length, 'podejście', 'podejścia', 'podejść')}` : 'Wyniki zakończonych testów')
+        ),
+        attempts.length ? h('button', {
+          class: 'btn btn-danger-ghost', type: 'button', onclick: async () => {
+            const ok = await Modal.confirm({ title: 'Wyczyścić historię?', message: 'Wszystkie zapisane wyniki zostaną trwale usunięte. Zestawy pytań pozostaną w bibliotece.', confirmText: 'Wyczyść', danger: true });
+            if (ok) App.safe(async () => { await HistoryRepo.clear(); Toast.show('Historia została wyczyszczona.'); App.render(); });
+          }
+        }, icon('trash'), 'Wyczyść') : null
+      )
+    );
+
+    if (!attempts.length) {
+      screen.appendChild(this.empty({
+        iconName: 'history', title: 'Brak historii',
+        text: 'Po zakończeniu pierwszego testu jego wynik pojawi się tutaj.'
+      }));
+    } else {
+      screen.appendChild(h('div', { class: 'list' }, attempts.map(a =>
+        h('button', { class: 'card history-item', type: 'button', onclick: () => Router.go('/result/' + a.id) },
+          h('div', { class: `score-badge ${Utils.scoreClass(a.percent)}` }, `${a.percent}%`),
+          h('div', { class: 'grow' },
+            h('div', { class: 'history-title' }, a.setTitle),
+            h('div', { class: 'meta' },
+              h('span', null, Utils.formatDateTime(a.finishedAt)),
+              h('span', null, QuizSession.MODES[a.mode] || '')
+            ),
+            h('div', { class: 'meta' },
+              h('span', null, `✓ ${a.correct} poprawnych`),
+              h('span', null, `✗ ${a.wrong} błędnych`),
+              a.unanswered ? h('span', null, `○ ${a.unanswered} bez odp.`) : null,
+              h('span', null, `⏱ ${Utils.formatDuration(a.durationMs)}`)
+            )
+          ),
+          icon('next', 'icon chev')
+        )
+      )));
+    }
+    root.replaceChildren(screen, this.tabbar('history'));
+  }
+};
+
+/* =========================================================
+   PRZYKŁADOWY ZESTAW
+   ========================================================= */
+const SAMPLE_SET = {
+  title: 'Podstawy rachunkowości – zestaw przykładowy',
+  category: 'Rachunkowość',
+  description: 'Przykładowy zestaw pytań do wypróbowania aplikacji. Zawiera pytania jednokrotnego i wielokrotnego wyboru oraz wyjaśnienia.',
+  questions: [
+    {
+      id: 'demo_001',
+      question: 'Który element należy do sprawozdania finansowego?',
+      answers: ['Bilans', 'Umowa spółki', 'Prospekt emisyjny', 'Deklaracja VAT'],
+      correctAnswers: [0],
+      explanation: 'Bilans jest jednym z podstawowych elementów sprawozdania finansowego.',
+      multiple: false
+    },
+    {
+      id: 'demo_002',
+      question: 'Które z poniższych elementów wchodzą w skład sprawozdania finansowego każdej jednostki sporządzającej je według ustawy o rachunkowości? (zaznacz wszystkie poprawne)',
+      answers: ['Bilans', 'Rachunek zysków i strat', 'Informacja dodatkowa', 'Deklaracja CIT-8'],
+      correctAnswers: [0, 1, 2],
+      explanation: 'Podstawowe elementy sprawozdania finansowego to bilans, rachunek zysków i strat oraz informacja dodatkowa. Deklaracja podatkowa nie jest częścią sprawozdania finansowego.',
+      multiple: true
+    },
+    {
+      id: 'demo_003',
+      question: 'Na czym polega zasada memoriału?',
+      answers: [
+        'Na ujmowaniu tylko tych przychodów, które zostały zapłacone',
+        'Na ujmowaniu przychodów i kosztów dotyczących danego okresu, niezależnie od terminu ich zapłaty',
+        'Na wycenie aktywów wyłącznie według wartości rynkowej',
+        'Na sporządzaniu sprawozdania finansowego raz na kwartał'
+      ],
+      correctAnswers: [1],
+      explanation: 'Zgodnie z zasadą memoriału w księgach ujmuje się przychody i koszty dotyczące danego roku obrotowego, niezależnie od terminu ich zapłaty.',
+      multiple: false
+    },
+    {
+      id: 'demo_004',
+      question: 'Które pozycje zalicza się do aktywów trwałych? (zaznacz wszystkie poprawne)',
+      answers: ['Wartości niematerialne i prawne', 'Zapasy materiałów', 'Rzeczowe aktywa trwałe', 'Krótkoterminowe należności'],
+      correctAnswers: [0, 2],
+      explanation: 'Wartości niematerialne i prawne oraz rzeczowe aktywa trwałe należą do aktywów trwałych. Zapasy i należności krótkoterminowe to aktywa obrotowe.',
+      multiple: true
+    },
+    {
+      id: 'demo_005',
+      question: 'Jaki okres stanowi rok obrotowy według ustawy o rachunkowości?',
+      answers: [
+        'Zawsze rok kalendarzowy',
+        'Dowolny okres wybrany przez kierownika jednostki',
+        'Rok kalendarzowy lub inny okres trwający 12 kolejnych pełnych miesięcy kalendarzowych',
+        'Kwartał kalendarzowy'
+      ],
+      correctAnswers: [2],
+      explanation: 'Rokiem obrotowym jest rok kalendarzowy lub inny okres trwający 12 kolejnych pełnych miesięcy kalendarzowych, stosowany również do celów podatkowych.',
+      multiple: false
+    },
+    {
+      id: 'demo_006',
+      question: 'Jaka zależność zachodzi w bilansie?',
+      answers: [
+        'Suma aktywów jest zawsze większa od sumy pasywów',
+        'Suma aktywów jest równa sumie pasywów',
+        'Kapitał własny jest równy sumie aktywów',
+        'Zobowiązania są równe aktywom obrotowym'
+      ],
+      correctAnswers: [1],
+      explanation: 'Bilans zawsze się bilansuje: suma aktywów równa się sumie pasywów.',
+      multiple: false
+    },
+    {
+      id: 'demo_007',
+      question: 'Który dokument jest przykładem zewnętrznego obcego dowodu księgowego?',
+      answers: ['Lista płac', 'Faktura otrzymana od dostawcy', 'Polecenie księgowania', 'Dowód wydania materiału z magazynu'],
+      correctAnswers: [1],
+      explanation: 'Dowody zewnętrzne obce to dowody otrzymane od kontrahentów, np. faktura od dostawcy.',
+      multiple: false
+    },
+    {
+      id: 'demo_008',
+      question: 'Które pozycje są składnikami kapitału (funduszu) własnego? (zaznacz wszystkie poprawne)',
+      answers: ['Kapitał zakładowy', 'Zobowiązania wobec dostawców', 'Kapitał zapasowy', 'Rezerwy na zobowiązania'],
+      correctAnswers: [0, 2],
+      explanation: 'Kapitał zakładowy i kapitał zapasowy należą do kapitału własnego. Zobowiązania wobec dostawców i rezerwy na zobowiązania prezentuje się w pozycji „Zobowiązania i rezerwy na zobowiązania”.',
+      multiple: true
+    },
+    {
+      id: 'demo_009',
+      question: 'Jak długo należy przechowywać zatwierdzone roczne sprawozdania finansowe?',
+      answers: ['2 lata', '5 lat', '10 lat', 'Trwale', '50 lat'],
+      correctAnswers: [3],
+      explanation: 'Zatwierdzone roczne sprawozdania finansowe podlegają trwałemu przechowywaniu.',
+      multiple: false
+    },
+    {
+      id: 'demo_010',
+      question: 'Które z wymienionych pozycji są przychodami? (pytanie bez wyjaśnienia)',
+      answers: ['Przychody ze sprzedaży produktów', 'Zakup materiałów', 'Przychody ze sprzedaży towarów', 'Wypłata wynagrodzeń'],
+      correctAnswers: [0, 2],
+      multiple: true
+    }
+  ]
+};
+
+/* =========================================================
+   APLIKACJA — inicjalizacja i akcje globalne
+   ========================================================= */
+const App = {
+  root: null,
+  renderToken: 0,
+
+  async init() {
+    this.root = document.getElementById('app');
+    this.root.replaceChildren(h('div', { class: 'loading' }, 'Wczytywanie…'));
+    try {
+      await DB.open();
+    } catch (err) {
+      this.showFatal('Nie można uruchomić magazynu danych', err.message);
+      return;
+    }
+    // Poproś przeglądarkę o trwałe przechowywanie (mniejsze ryzyko automatycznego usunięcia danych)
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+    // Przykładowy zestaw dodawany jednorazowo przy pierwszym uruchomieniu
+    if (!Settings.get('sampleAdded', false)) {
+      try {
+        const existing = await DB.getAll('sets');
+        if (!existing.length) await Library.add(Validator.validateSet(Utils.clone(SAMPLE_SET)));
+        Settings.set('sampleAdded', true);
+      } catch (err) { console.error('Nie udało się dodać przykładowego zestawu', err); }
+    }
+
+    document.getElementById('file-input').addEventListener('change', e => this.onFileChosen(e));
+    window.addEventListener('hashchange', () => this.render());
+    document.addEventListener('visibilitychange', () => {
+      const s = QuizController.active;
+      if (!s) return;
+      if (document.visibilityState === 'hidden') QuizController.pause();
+      else if (Router.parse().name === 'quiz') s.resume();
+    });
+    window.addEventListener('pagehide', () => { if (QuizController.active) QuizController.pause(); });
+
+    this.render();
+  },
+
+  async render() {
+    const token = ++this.renderToken;
+    const route = Router.parse();
+    Modal.closeAll();
+    // Opuszczenie ekranu testu wstrzymuje pomiar czasu i zapisuje postęp
+    if (route.name !== 'quiz' && QuizController.active) QuizController.pause();
+
+    const view = {
+      library: () => Views.library(this.root),
+      history: () => Views.history(this.root),
+      quiz: () => Views.quiz(this.root),
+      result: () => Views.result(this.root, route.param),
+      review: () => Views.review(this.root, route.param)
+    }[route.name];
+
+    if (!view) { Router.replace('/'); return; }
+    try {
+      await view();
+    } catch (err) {
+      console.error(err);
+      if (token === this.renderToken) this.showFatal('Wystąpił błąd', err.message || String(err), true);
+    }
+  },
+
+  showFatal(title, message, withBack = false) {
+    this.root.replaceChildren(h('main', { class: 'screen no-tabbar' },
+      h('div', { class: 'card fatal' },
+        h('h2', null, title),
+        h('p', null, message),
+        withBack ? h('button', { class: 'btn btn-primary', type: 'button', style: { marginTop: '16px' }, onclick: () => Router.replace('/') }, 'Wróć do biblioteki') : null
+      )
+    ));
+  },
+
+  /** Uruchamia akcję i pokazuje czytelny błąd zamiast awarii. */
+  async safe(fn) {
+    try { await fn(); }
+    catch (err) { console.error(err); Toast.show(err.message || 'Wystąpił nieoczekiwany błąd.', 'error', 5000); }
+  },
+
+  pickFile() {
+    const input = document.getElementById('file-input');
+    input.value = '';
+    input.click();
+  },
+
+  async onFileChosen(e) {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const set = await Importer.importFile(file);
+      Toast.show(`Zaimportowano „${set.title}” (${Utils.questionsLabel(set.questions.length)}).`);
+      if (Router.parse().name === 'library') this.render(); else Router.go('/');
+    } catch (err) {
+      const errors = err instanceof ValidationError ? err.errors : [err.message || 'Nieznany błąd zapisu.'];
+      Modal.open({
+        title: 'Nie można zaimportować pliku',
+        body: h('div', null,
+          h('p', { class: 'modal-text' }, `Plik „${file.name}” zawiera błędy. Popraw je i spróbuj ponownie:`),
+          h('ul', { class: 'error-list' }, errors.map(m => h('li', null, m)))
+        ),
+        actions: [{ label: 'Zamknij', variant: 'btn-primary' }]
+      });
+    }
+  },
+
+  async addSample() {
+    await this.safe(async () => {
+      await Library.add(Validator.validateSet(Utils.clone(SAMPLE_SET)));
+      Toast.show('Dodano przykładowy zestaw.');
+      this.render();
+    });
+  },
+
+  async deleteSet(set) {
+    const ok = await Modal.confirm({
+      title: 'Usunąć zestaw?',
+      message: `Zestaw „${set.title}” zostanie trwale usunięty z urządzenia. Wyniki w historii pozostaną, ale przegląd ich odpowiedzi nie będzie już dostępny.`,
+      confirmText: 'Usuń', danger: true
+    });
+    if (!ok) return;
+    await this.safe(async () => {
+      if (QuizController.active && QuizController.active.state.setId === set.id) QuizController.active = null;
+      await Library.remove(set.id);
+      Toast.show('Zestaw został usunięty.');
+      this.render();
+    });
+  }
+};
+
+App.init();
+</script>
+</body>
+</html>

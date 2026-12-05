@@ -1,0 +1,15 @@
+{
+  "title": "Ustawa o rachunkowości",
+  "category": "Rachunkowość",
+  "description": "Test przygotowujący do egzaminu KNF",
+  "questions": [
+    {
+      "id": "uor_001",
+      "question": "Który element należy do sprawozdania finansowego?",
+      "answers": ["Bilans", "Umowa spółki", "Prospekt emisyjny", "Deklaracja VAT"],
+      "correctAnswers": [0],
+      "explanation": "Bilans jest jednym z podstawowych elementów sprawozdania finansowego.",
+      "multiple": false
+    }
+  ]
+}

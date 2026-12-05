@@ -1,0 +1,25 @@
+# Klucz podpisu i hasła – NIGDY do repozytorium
+android-app/podpis/
+*.jks
+*.keystore
+keystore.properties
+apk/podpis-aplikacji.zip
+
+# Pliki binarne / paczki (APK lepiej publikować jako GitHub Release)
+apk/
+
+# Zależności i wyniki budowania
+node_modules/
+android-app/www/
+android-app/android/build/
+android-app/android/app/build/
+android-app/android/.gradle/
+android-app/android/capacitor-cordova-android-plugins/build/
+android-app/android/local.properties
+android-app/android/app/src/main/assets/public/
+android-app/android/app/src/main/assets/capacitor.config.json
+android-app/android/app/src/main/assets/capacitor.plugins.json
+testy-automatyczne/zrzuty/
+.idea/
+*.iml
+.DS_Store

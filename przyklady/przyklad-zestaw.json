@@ -1,0 +1,162 @@
+{
+  "title": "Podstawy rachunkowości – zestaw przykładowy",
+  "category": "Rachunkowość",
+  "description": "Przykładowy zestaw pytań do wypróbowania aplikacji. Zawiera pytania jednokrotnego i wielokrotnego wyboru oraz wyjaśnienia.",
+  "questions": [
+    {
+      "id": "demo_001",
+      "question": "Który element należy do sprawozdania finansowego?",
+      "answers": [
+        "Bilans",
+        "Umowa spółki",
+        "Prospekt emisyjny",
+        "Deklaracja VAT"
+      ],
+      "correctAnswers": [
+        0
+      ],
+      "explanation": "Bilans jest jednym z podstawowych elementów sprawozdania finansowego.",
+      "multiple": false
+    },
+    {
+      "id": "demo_002",
+      "question": "Które z poniższych elementów wchodzą w skład sprawozdania finansowego każdej jednostki sporządzającej je według ustawy o rachunkowości? (zaznacz wszystkie poprawne)",
+      "answers": [
+        "Bilans",
+        "Rachunek zysków i strat",
+        "Informacja dodatkowa",
+        "Deklaracja CIT-8"
+      ],
+      "correctAnswers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Podstawowe elementy sprawozdania finansowego to bilans, rachunek zysków i strat oraz informacja dodatkowa. Deklaracja podatkowa nie jest częścią sprawozdania finansowego.",
+      "multiple": true
+    },
+    {
+      "id": "demo_003",
+      "question": "Na czym polega zasada memoriału?",
+      "answers": [
+        "Na ujmowaniu tylko tych przychodów, które zostały zapłacone",
+        "Na ujmowaniu przychodów i kosztów dotyczących danego okresu, niezależnie od terminu ich zapłaty",
+        "Na wycenie aktywów wyłącznie według wartości rynkowej",
+        "Na sporządzaniu sprawozdania finansowego raz na kwartał"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "Zgodnie z zasadą memoriału w księgach ujmuje się przychody i koszty dotyczące danego roku obrotowego, niezależnie od terminu ich zapłaty.",
+      "multiple": false
+    },
+    {
+      "id": "demo_004",
+      "question": "Które pozycje zalicza się do aktywów trwałych? (zaznacz wszystkie poprawne)",
+      "answers": [
+        "Wartości niematerialne i prawne",
+        "Zapasy materiałów",
+        "Rzeczowe aktywa trwałe",
+        "Krótkoterminowe należności"
+      ],
+      "correctAnswers": [
+        0,
+        2
+      ],
+      "explanation": "Wartości niematerialne i prawne oraz rzeczowe aktywa trwałe należą do aktywów trwałych. Zapasy i należności krótkoterminowe to aktywa obrotowe.",
+      "multiple": true
+    },
+    {
+      "id": "demo_005",
+      "question": "Jaki okres stanowi rok obrotowy według ustawy o rachunkowości?",
+      "answers": [
+        "Zawsze rok kalendarzowy",
+        "Dowolny okres wybrany przez kierownika jednostki",
+        "Rok kalendarzowy lub inny okres trwający 12 kolejnych pełnych miesięcy kalendarzowych",
+        "Kwartał kalendarzowy"
+      ],
+      "correctAnswers": [
+        2
+      ],
+      "explanation": "Rokiem obrotowym jest rok kalendarzowy lub inny okres trwający 12 kolejnych pełnych miesięcy kalendarzowych, stosowany również do celów podatkowych.",
+      "multiple": false
+    },
+    {
+      "id": "demo_006",
+      "question": "Jaka zależność zachodzi w bilansie?",
+      "answers": [
+        "Suma aktywów jest zawsze większa od sumy pasywów",
+        "Suma aktywów jest równa sumie pasywów",
+        "Kapitał własny jest równy sumie aktywów",
+        "Zobowiązania są równe aktywom obrotowym"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "Bilans zawsze się bilansuje: suma aktywów równa się sumie pasywów.",
+      "multiple": false
+    },
+    {
+      "id": "demo_007",
+      "question": "Który dokument jest przykładem zewnętrznego obcego dowodu księgowego?",
+      "answers": [
+        "Lista płac",
+        "Faktura otrzymana od dostawcy",
+        "Polecenie księgowania",
+        "Dowód wydania materiału z magazynu"
+      ],
+      "correctAnswers": [
+        1
+      ],
+      "explanation": "Dowody zewnętrzne obce to dowody otrzymane od kontrahentów, np. faktura od dostawcy.",
+      "multiple": false
+    },
+    {
+      "id": "demo_008",
+      "question": "Które pozycje są składnikami kapitału (funduszu) własnego? (zaznacz wszystkie poprawne)",
+      "answers": [
+        "Kapitał zakładowy",
+        "Zobowiązania wobec dostawców",
+        "Kapitał zapasowy",
+        "Rezerwy na zobowiązania"
+      ],
+      "correctAnswers": [
+        0,
+        2
+      ],
+      "explanation": "Kapitał zakładowy i kapitał zapasowy należą do kapitału własnego. Zobowiązania wobec dostawców i rezerwy na zobowiązania prezentuje się w pozycji „Zobowiązania i rezerwy na zobowiązania”.",
+      "multiple": true
+    },
+    {
+      "id": "demo_009",
+      "question": "Jak długo należy przechowywać zatwierdzone roczne sprawozdania finansowe?",
+      "answers": [
+        "2 lata",
+        "5 lat",
+        "10 lat",
+        "Trwale",
+        "50 lat"
+      ],
+      "correctAnswers": [
+        3
+      ],
+      "explanation": "Zatwierdzone roczne sprawozdania finansowe podlegają trwałemu przechowywaniu.",
+      "multiple": false
+    },
+    {
+      "id": "demo_010",
+      "question": "Które z wymienionych pozycji są przychodami? (pytanie bez wyjaśnienia)",
+      "answers": [
+        "Przychody ze sprzedaży produktów",
+        "Zakup materiałów",
+        "Przychody ze sprzedaży towarów",
+        "Wypłata wynagrodzeń"
+      ],
+      "correctAnswers": [
+        0,
+        2
+      ],
+      "multiple": true
+    }
+  ]
+}
