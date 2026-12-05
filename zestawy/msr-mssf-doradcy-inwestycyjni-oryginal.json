@@ -1,0 +1,527 @@
+{
+"title": "Test z MSR/MSSF dla Doradców Inwestycyjnych",
+"category": "Rachunkowość / MSR i MSSF",
+"description": "Zestaw 40 pytań z zakresu Międzynarodowych Standardów Rachunkowości i Sprawozdawczości Finansowej przygotowujący do egzaminu na Doradcę Inwestycyjnego.",
+"questions": [
+{
+"id": "msr_001",
+"question": "Zgodnie z MSR 38 „Wartości niematerialne”, jak należy ujęć nakłady poniesione w fazie prac badawczych (research)?",
+"answers": [
+"Odnosi się je w ciężar kosztów okresu w momencie ich poniesienia.",
+"Aktywuje się je jako wartości niematerialne i amortyzuje przez okres 5 lat.",
+"Kapitalizuje się je do momentu zakończenia prac rozwojowych.",
+"Odnosi się je bezpośrednio w kapitał z aktualizacji wyceny (OCI)."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSR 38 par. 54 żadne składniki wartości niematerialnych powstałe w wyniku prac badawczych nie podlegają ujęciu – nakłady te ujmuje się jako koszty w momencie ich poniesienia.",
+"multiple": false
+},
+{
+"id": "msr_002",
+"question": "Które wartości niematerialne podlegają obligatoryjnemu, corocznemu testowi na utratę wartości niezależnie od występowania przesłanek?",
+"answers": [
+"Wartości niematerialne o nieokreślonym okresie użytkowania oraz wartości niematerialne w toku.",
+"Wszystkie wartości niematerialne wytworzone we własnym zakresie.",
+"Wyłącznie patenty, licencje i znaki towarowe o określonym okresie użytkowania.",
+"Wszystkie wartości niematerialne o wartości początkowej przekraczającej 100 tys. EUR."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSR 36 par. 10 corocznemu testowi (niezależnie od przesłanek) podlegają wartości niematerialne o nieokreślonym okresie użytkowania, wartości niematerialne jeszcze niedostępne do użytkowania (w toku) oraz wartość firmy.",
+"multiple": false
+},
+{
+"id": "msr_003",
+"question": "W jaki sposób na dzień rozpoczęcia umowy leasingobiorca wycenia zobowiązanie z tytułu leasingu według MSSF 16?",
+"answers": [
+"W wartości bieżącej opłat leasingowych nieuiszczonych w tym dniu, dyskontowanych krańcową stopą procentową.",
+"W sumie nominalnych opłat leasingowych wynikających z umowy.",
+"W wartości godziwej bazowego składnika aktywów na dzień podpisania umowy.",
+"W wysokości opłaty wstępnej powiększonej o koszty zawarcia umowy."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSSF 16 par. 26 zobowiązanie z tytułu leasingu wycenia się początkowo w wartości bieżącej opłat leasingowych (dyskontowanych stopą procentową leasingu lub krańcową stopą procentową leasingobiorcy).",
+"multiple": false
+},
+{
+"id": "msr_004",
+"question": "Do jakiej kategorii aktywów finansowych w rozumieniu MSSF 9 klasyfikuje się standardowe należności z tytułu dostaw i usług (bez istotnego elementu finansowania)?",
+"answers": [
+"Wyceniane w skorygowanej cenie nabycia.",
+"Wyceniane w wartości godziwej przez wynik finansowy.",
+"Wyceniane w wartości godziwej przez inne całkowite dochody (OCI).",
+"Utrzymywane do terminu zapadalności (HTM)."
+],
+"correctAnswers": [0],
+"explanation": "Standardowe należności handlowe spełniają test modelu biznesowego (utrzymywane w celu pobierania przepływów) oraz test SPPI, dlatego wycenia się je w skorygowanej cenie nabycia (MSSF 9 par. 4.1.2).",
+"multiple": false
+},
+{
+"id": "msr_005",
+"question": "Zgodnie z MSR 2 „Zapasy”, na dzień bilansowy zapasy wycenia się w:",
+"answers": [
+"Niższej z dwóch wartości: cenie nabycia (koszcie wytworzenia) a cenie sprzedaży netto.",
+"Wyższej z dwóch wartości: cenie nabycia a wartości godziwej.",
+"Wartości godziwej pomniejszonej o koszty sprzedaży.",
+"Skorygowanej cenie nabycia z uwzględnieniem stopy dyskontowej."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSR 2 par. 9 zapasy wycenia się w cenie nabycia lub koszcie wytworzenia, nie wyższych od ich ceny sprzedaży netto (zasada LCNRV).",
+"multiple": false
+},
+{
+"id": "msr_006",
+"question": "Czym jest „wartość użytkowa” (value in use) w kontekście testów na utratę wartości wg MSR 36?",
+"answers": [
+"Wartością bieżącą szacowanych przyszłych przepływów pieniężnych generowanych przez składnik aktywów.",
+"Ceną możliwą do uzyskania ze sprzedaży aktywa na aktywnym rynku.",
+"Kosztem odtworzenia identycznego składnika aktywów.",
+"Wartością księgową brutto pomniejszoną o dotychczasowe umorzenie."
+],
+"correctAnswers": [0],
+"explanation": "MSR 36 par. 6 definiuje wartość użytkową jako wartość bieżącą (zdyskontowaną) szacowanych przyszłych przepływów pieniężnych, których uzyskania oczekuje się z tytułu dalszego użytkowania składnika aktywów oraz jego zbycia na koniec okresu użytkowania.",
+"multiple": false
+},
+{
+"id": "msr_007",
+"question": "W jaki sposób traktuje się odpisy aktualizujące wartość należności handlowych w ramach uproszczonego podejścia (simplified approach) według MSSF 9?",
+"answers": [
+"Ujmuje się oczekiwane straty kredytowe w całym okresie życia instrumentu już od momentu początkowego ujęcia.",
+"Ujmuje się wyłącznie 12-miesięczne oczekiwane straty kredytowe do momentu wystąpienia opóźnienia.",
+"Tworzy się odpis dopiero w momencie skierowania sprawy na drogę sądową.",
+"Nie tworzy się odpisów dla należności przeterminowanych poniżej 90 dni."
+],
+"correctAnswers": [0],
+"explanation": "MSSF 9 par. 5.5.15 nakazuje dla należności z tytułu dostaw i usług bez istotnego elementu finansowania ujmować odpis w wysokości oczekiwanych strat kredytowych w całym okresie życia (lifetime ECL) od dnia początkowego ujęcia.",
+"multiple": false
+},
+{
+"id": "msr_008",
+"question": "Czym jest „ryzyko płynności” (liquidity risk) w rozumieniu standardu MSSF 7?",
+"answers": [
+"Ryzykiem napotkania trudności w pozyskaniu środków na realizację zobowiązań związanych z instrumentami finansowymi.",
+"Ryzykiem, że kontrahent nie wywiąże się ze swojego zobowiązania i narazi jednostkę na stratę finansową.",
+"Ryzykiem wahań wartości godziwej instrumentu na skutek zmian rynkowych stóp procentowych.",
+"Ryzykiem braku możliwości szybkiej sprzedaży aktywa bez istotnej obniżki jego ceny rynkowej."
+],
+"correctAnswers": [0],
+"explanation": "MSSF 7 Załącznik A definiuje ryzyko płynności jako ryzyko napotkania przez jednostkę trudności w spełnieniu obowiązków związanych ze zobowiązaniami finansowymi rozliczanymi przez wydanie środków pieniężnych lub innych aktywów finansowych.",
+"multiple": false
+},
+{
+"id": "msr_009",
+"question": "Zgodnie z MSR 16, kiedy należy rozpocząć amortyzację rzeczowych aktywów trwałych?",
+"answers": [
+"Gdy składnik aktywów jest gotowy do użytkowania, tj. znajduje się w miejscu i stanie niezbędnym do jego funkcjonowania.",
+"Pierwszego dnia miesiąca następującego po miesiącu przyjęcia środka trwałego do używania.",
+"W dniu podpisania protokołu odbioru końcowego od dostawcy.",
+"W momencie faktycznego uruchomienia produkcji na danym urządzeniu."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSR 16 par. 55 amortyzację rozpoczyna się, gdy składnik aktywów jest dostępny do użytkowania, tj. znajduje się w miejscu i stanie niezbędnym do jego funkcjonowania w sposób zamierzony przez kierownictwo.",
+"multiple": false
+},
+{
+"id": "msr_010",
+"question": "W ramach MSSF 3 „Połączenia jednostek”, jak należy początkowo wyceniać nabyte relacje z klientami?",
+"answers": [
+"W wartości godziwej na dzień przejęcia.",
+"W wartości księgowej wykazanej w bilansie jednostki przejmowanej.",
+"Nie ujmuje się ich odrębnie, lecz włącza bezpośrednio w wartość firmy (goodwill).",
+"W koszcie historycznym ich wytworzenia przez jednostkę przejmowaną."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSSF 3 par. 18 jednostka przejmująca wycenia możliwe do zidentyfikowania nabyte aktywa (w tym relacje z klientami) oraz przejęte zobowiązania według ich wartości godziwej na dzień przejęcia.",
+"multiple": false
+},
+{
+"id": "msr_011",
+"question": "W jaki sposób, zgodnie z MSR 38, należy wyceniać relacje z klientami nabyte w ramach połączenia jednostek gospodarczych po dacie początkowego ujęcia?",
+"answers": [
+"W cenie nabycia (wartości godziwej z dnia przejęcia) pomniejszonej o skumulowaną amortyzację i skumulowane odpisy z tytułu utraty wartości.",
+"W wartości godziwej aktualizowanej na każdy dzień bilansowy przez wynik finansowy.",
+"Nie podlegają one amortyzacji, a jedynie corocznemu testowi na utratę wartości.",
+"W modelu przeszacowania w oparciu o aktywny rynek relacji z klientami."
+],
+"correctAnswers": [0],
+"explanation": "Po początkowym ujęciu relacje z klientami wycenia się zgodnie z MSR 38 par. 74 według modelu ceny nabycia (gdzie ceną nabycia jest wartość godziwa z dnia przejęcia) pomniejszonej o umorzenie i odpisy aktualizujące.",
+"multiple": false
+},
+{
+"id": "msr_012",
+"question": "Jakie warunki muszą zostać spełnione zgodnie z MSSF 9, aby aktywo finansowe mogło być wyceniane w skorygowanej cenie nabycia (amortised cost)?",
+"answers": [
+"Aktywo jest utrzymywane w celu pobierania przepływów umownych (test modelu) oraz przepływy stanowią wyłącznie spłatę kapitału i odsetek (test SPPI).",
+"Jednostka deklaruje chęć utrzymania aktywa do terminu jego wymagalności, niezależnie od charakteru przepływów.",
+"Aktywo jest notowane na aktywnym rynku regulowanym.",
+"Jednostka dokonała nieodwołalnego wyboru takiej wyceny w momencie początkowego ujęcia."
+],
+"correctAnswers": [0],
+"explanation": "MSSF 9 par. 4.1.2 wymaga łącznego spełnienia kryterium modelu biznesowego (hold to collect) oraz kryterium charakterystyki umownych przepływów pieniężnych (test SPPI).",
+"multiple": false
+},
+{
+"id": "msr_013",
+"question": "W jakich sytuacjach leasingobiorca ma obowiązek dokonać ponownej wyceny (aktualizacji) zobowiązania z tytułu leasingu według MSSF 16?",
+"answers": [
+"W przypadku zmiany okresu leasingu lub zmiany wskaźnika/stopy stosowanej do ustalenia opłat (np. WIBOR/EURIBOR).",
+"Na każdy dzień bilansowy z zastosowaniem aktualnej rynkowej stopy procentowej.",
+"Wyłącznie w przypadku podpisania aneksu zmieniającego przedmiot umowy leasingu.",
+"Nigdy – zobowiązanie z tytułu leasingu jest stałe przez cały okres trwania umowy."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSSF 16 par. 40–42 ponowna wycena zobowiązania następuje m.in. przy zmianie okresu leasingu, zmianie oceny opcji wykupu, zmianie kwot gwarantowanej wartości końcowej lub zmianie przyszłych opłat wynikających ze zmiany indeksu lub stopy.",
+"multiple": false
+},
+{
+"id": "msr_014",
+"question": "Zgodnie z MSR 16, w którym momencie kończy się dokonywanie amortyzacji środka trwałego?",
+"answers": [
+"W dacie zaklasyfikowania aktywa jako przeznaczonego do sprzedaży (MSSF 5) lub w dacie jego wyksięgowania (w zależności od tego, co nastąpi wcześniej).",
+"W momencie czasowego wstrzymania użytkowania środka trwałego lub jego wycofania z aktywnego używania.",
+"Zawsze z końcem roku obrotowego, w którym nastąpiła sprzedaż składnika aktywów.",
+"Wyłącznie w momencie fizycznej likwidacji lub zezłomowania środka trwałego."
+],
+"correctAnswers": [0],
+"explanation": "MSR 16 par. 55 stanowi, że amortyzację kończy się w dniu zaklasyfikowania aktywa jako przeznaczonego do sprzedaży zgodnie z MSSF 5 lub w dniu wyksięgowania składnika aktywów – zależnie od tego, który z tych dni nastąpi wcześniej.",
+"multiple": false
+},
+{
+"id": "msr_015",
+"question": "Jak w sprawozdaniu finansowym ujmuje się rezerwę z tytułu odroczonego podatku dochodowego (MSR 12)?",
+"answers": [
+"Dla wszystkich dodatnich różnic przejściowych, chyba że rezerwa powstaje z początkowego ujęcia wartości firmy.",
+"Dla wszystkich ujemnych różnic przejściowych do wysokości prawdopodobnego dochodu do opodatkowania.",
+"Wyłącznie wtedy, gdy jednostka spodziewa się zapłaty podatku w ciągu najbliższych 12 miesięcy.",
+"Tylko dla różnic trwałych między wynikiem bilansowym a podatkowym."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSR 12 par. 15 rezerwę z tytułu odroczonego podatku ujmuje się dla wszystkich dodatnich różnic przejściowych, z wyjątkiem sytuacji m.in. początkowego ujęcia wartości firmy.",
+"multiple": false
+},
+{
+"id": "msr_016",
+"question": "W jakiej cenie wycenia się zapasy przekazane do produkcji wyrobów gotowych, jeśli ich cena rynkowa spadła poniżej kosztu nabycia, ale wyroby gotowe zostaną sprzedane z zyskiem (MSR 2)?",
+"answers": [
+"W cenie nabycia (nie dokonuje się odpisu aktualizującego materiały).",
+"W obniżonej cenie rynkowej materiałów na dzień bilansowy.",
+"W cenie sprzedaży netto materiałów pomniejszonej o marżę produkcyjną.",
+"W wartości godziwej wyrobów gotowych."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSR 2 par. 32 nie dokonuje się odpisu aktualizującego wartość materiałów poniżej ceny nabycia, jeżeli oczekuje się, że wyroby gotowe, w skład których materiały te wejdą, zostaną sprzedane po cenie równej lub wyższej od kosztu ich wytworzenia.",
+"multiple": false
+},
+{
+"id": "msr_017",
+"question": "Co według MSSF 7 oznacza pojęcie „ryzyka rynkowego”?",
+"answers": [
+"Ryzyko, że wartość godziwa lub przyszłe przepływy pieniężne z instrumentu będą ulegać wahaniom na skutek zmian cen rynkowych (np. walutowych, stóp procentowych, cen akcji).",
+"Ryzyko utraty udziału w rynku na rzecz konkurencji.",
+"Ryzyko niewypłacalności emitenta obligacji korporacyjnych.",
+"Ryzyko braku płynności na rynku giełdowym uniemożliwiające zamknięcie pozycji."
+],
+"correctAnswers": [0],
+"explanation": "MSSF 7 Załącznik A definiuje ryzyko rynkowe jako ryzyko wahań wartości godziwej lub przyszłych przepływów pieniężnych instrumentu finansowego wskutek zmian cen rynkowych (obejmuje ryzyko walutowe, stopy procentowej i inne ryzyko cenowe).",
+"multiple": false
+},
+{
+"id": "msr_018",
+"question": "Jaki jest wpływ odwrócenia odpisu aktualizującego wartość środka trwałego na wynik finansowy (MSR 36)?",
+"answers": [
+"Odwrócenie odpisu ujmuje się natychmiast w rachunku zysków i strat (pozostałe przychody operacyjne), chyba że dotyczy aktywa wcześniej przeszacowanego.",
+"Odwrócenie odpisu zawsze odnosi się w kapitał z aktualizacji wyceny.",
+"Odwrócenie odpisu koryguje bezpośrednio zyski zatrzymane z lat ubiegłych.",
+"MSR 36 zakazuje odwracania odpisów aktualizujących wartość rzeczowych aktywów trwałych."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSR 36 par. 119 odwrócenie odpisu aktualizującego z tytułu utraty wartości składnika aktywów innego niż wartość firmy ujmuje się niezwłocznie w wyniku finansowym, chyba że składnik aktywów jest wykazywany w wartości przeszacowanej.",
+"multiple": false
+},
+{
+"id": "msr_019",
+"question": "W jaki sposób wycenia się zobowiązanie leasingowe po dacie rozpoczęcia umowy leasingu (MSSF 16)?",
+"answers": [
+"Zwiększając wartość księgową o naliczone odsetki oraz zmniejszając o zapłacone opłaty leasingowe.",
+"W wartości godziwej aktualizowanej na każdy dzień bilansowy.",
+"Liniowo zmniejszając wartość zobowiązania o kwotę amortyzacji prawa do użytkowania.",
+"Utrzymując stałą wartość początkową do momentu zakończenia umowy."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSSF 16 par. 36 po dacie rozpoczęcia leasingobiorca wycenia zobowiązanie leasingowe poprzez zwiększenie wartości bilansowej o odsetki, zmniejszenie o dokonane opłaty oraz uwzględnienie ewentualnych aktualizacji wyceny lub modyfikacji.",
+"multiple": false
+},
+{
+"id": "msr_020",
+"question": "Czy wartość firmy (goodwill) powstała przy połączeniu jednostek może podlegać odwróceniu odpisu z tytułu utraty wartości (MSR 36)?",
+"answers": [
+"Nie, odpis aktualizujący ujęty dla wartości firmy nie podlega odwróceniu w późniejszych okresach.",
+"Tak, jeżeli wzrośnie wartość odzyskiwalna ośrodka wypracowującego środki pieniężne.",
+"Tak, ale wyłącznie w ciągu 12 miesięcy od dnia połączenia jednostek.",
+"Tak, poprzez odniesienie kwoty odwrócenia w inne całkowite dochody (OCI)."
+],
+"correctAnswers": [0],
+"explanation": "MSR 36 par. 124 kategorycznie zabrania odwracania w kolejnych okresach odpisu aktualizującego z tytułu utraty wartości ujętego w odniesieniu do wartości firmy.",
+"multiple": false
+},
+{
+"id": "msr_021",
+"question": "Jak w myśl MSR 1 traktuje się sytuację, gdy sprawozdanie finansowe zostało sporządzone bez założenia kontynuacji działalności?",
+"answers": [
+"Fakt ten oraz podstawa sporządzenia sprawozdania i przyczyna braku kontynuacji muszą zostać jasno ujawnione w sprawozdaniu.",
+"Jednostka sporządza sprawozdanie według standardowych zasad, dodając jedynie wzmiankę w sprawozdaniu z działalności.",
+"MSSF zabraniają sporządzania sprawozdań finansowych bez założenia kontynuacji działalności.",
+"Jednostka wycenia wszystkie aktywa w wartości godziwej i odnosi różnice w kapitał zapasowy."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSR 1 par. 25, jeżeli jednostka nie sporządza sprawozdania finansowego przy założeniu kontynuacji działalności, ujawnia ten fakt wraz z podstawą, na której oparto sporządzenie sprawozdania, oraz przyczyną, dla której jednostka nie jest uznawana za kontynuującą działalność.",
+"multiple": false
+},
+{
+"id": "msr_022",
+"question": "W jaki sposób ujmuje się koszty finansowania zewnętrznego (np. odsetki od kredytu) zaciągniętego na budowę środka trwałego (MSR 23)?",
+"answers": [
+"Koszty te powiększają wartość początkową aktywa (podlegają kapitalizacji) w okresie jego dostosowywania do użytkowania.",
+"Zawsze odnosi się je bezpośrednio w koszty finansowe danego okresu.",
+"Jednostka ma dowolny wybór między kapitalizacją a odniesieniem w koszty okresu.",
+"Kapitalizuje się je wyłącznie wtedy, gdy budowa trwa dłużej niż 3 lata."
+],
+"correctAnswers": [0],
+"explanation": "MSR 23 par. 8 nakazuje kapitalizację kosztów finansowania zewnętrznego, które można bezpośrednio przyporządkować nabyciu, budowie lub wytworzeniu dostosowywanego składnika aktywów, jako część ceny nabycia lub kosztu wytworzenia tego aktywa.",
+"multiple": false
+},
+{
+"id": "msr_023",
+"question": "Jaka jest główna zasada MSSF 15 dotycząca ujmowania przychodów z umów z klientami?",
+"answers": [
+"Przychód ujmuje się w dacie przekazania kontroli nad dobrem lub usługą klientowi.",
+"Przychód ujmuje się w momencie podpisania umowy sprzedaży.",
+"Przychód ujmuje się w momencie wystawienia faktury VAT.",
+"Przychód ujmuje się w chwili otrzymania zapłaty na rachunek bankowy."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSSF 15 par. 31 jednostka ujmuje przychód w momencie spełnienia (lub w trakcie spełniania) zobowiązania do wykonania świadczenia poprzez przekazanie przyrzeczonego dobra lub usługi (tj. składnika aktywów) klientowi, co następuje z chwilą uzyskania przez klienta kontroli nad tym składnikiem.",
+"multiple": false
+},
+{
+"id": "msr_024",
+"question": "W jaki sposób w bilansie prezentuje się aktywa i rezerwy z tytułu podatku odroczonego według MSR 1?",
+"answers": [
+"Zawsze jako pozycje długoterminowe (nieobrotowe).",
+"Zawsze jako pozycje krótkoterminowe (obrotowe).",
+"W podziale na część krótkoterminową i długoterminową w zależności od terminu odwrócenia różnic przejściowych.",
+"Poza bilansem – wyłącznie w informacji dodatkowej."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSR 1 par. 56, jeżeli jednostka prezentuje w sprawozdaniu z sytuacji finansowej podział na aktywa obrotowe i trwałe oraz zobowiązania krótkoterminowe i długoterminowe, nie klasyfikuje rezerw ani aktywów z tytułu odroczonego podatku dochodowego jako aktywów obrotowych ani zobowiązań krótkoterminowych.",
+"multiple": false
+},
+{
+"id": "msr_025",
+"question": "Co zgodnie z MSR 38 charakteryzuje składnik WNiW w zakresie „identyfikowalności”?",
+"answers": [
+"Składnik jest wydzielalny (może być sprzedany/przekazany) LUB wynika z praw umownych lub innych praw prawnych.",
+"Składnik musi posiadać formę fizyczną oraz być zarejestrowany w urzędzie patentowym.",
+"Składnik jest nierozerwalnie związany z wartością firmy i reputacją przedsiębiorstwa.",
+"Składnik musi generować odrębne przepływy pieniężne niezależne od innych aktywów."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSR 38 par. 12 składnik wartości niematerialnych spełnia kryterium identyfikowalności, jeżeli daje się wyodrębnić (wydzielić z jednostki i sprzedać, przekazać, licencjonować) lub powstaje z tytułu praw umownych lub innych tytułów prawnych.",
+"multiple": false
+},
+{
+"id": "msr_026",
+"question": "W jaki sposób na dzień bilansowy wycenia się nieruchomości inwestycyjne, jeśli jednostka wybrała model wartości godziwej (MSR 40)?",
+"answers": [
+"W wartości godziwej, a skutki zmian wartości odnosi się bezpośrednio w rachunek zysków i strat.",
+"W wartości godziwej, a zmiany odnosi się w kapitał z aktualizacji wyceny (OCI).",
+"W wartości godziwej pomniejszonej o planową amortyzację liniową.",
+"W wartości godziwej, przy czym dodatnie zmiany odnosi się w kapitał, a ujemne w koszty."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSR 40 par. 35 zysk lub stratę wynikającą ze zmiany wartości godziwej nieruchomości inwestycyjnej ujmuje się w zysku lub stracie (rachunku zysków i strat) okresu, w którym zmiana ta nastąpiła.",
+"multiple": false
+},
+{
+"id": "msr_027",
+"question": "Jaki jest cel testu SPPI w kontekście klasyfikacji aktywów finansowych wg MSSF 9?",
+"answers": [
+"Sprawdzenie, czy umowne przepływy pieniężne reprezentują wyłącznie spłatę kapitału i odsetek od kwoty głównej.",
+"Weryfikacja, czy jednostka posiada zdolność finansową do utrzymania instrumentu do terminu zapadalności.",
+"Ocena ryzyka kredytowego emitenta instrumentu dłużnego na dzień bilansowy.",
+"Ustalenie efektywnej stopy procentowej dla celów dyskontowania przepływów."
+],
+"correctAnswers": [0],
+"explanation": "Test SPPI (Solely Payments of Principal and Interest) służy ustaleniu, czy warunki umowy składnika aktywów finansowych powodują powstawanie w określonych terminach przepływów pieniężnych będących jedynie spłatą kwoty głównej i odsetek od kwoty głównej pozostałej do spłaty (MSSF 9 par. 4.1.2(b)).",
+"multiple": false
+},
+{
+"id": "msr_028",
+"question": "W jaki sposób ujęta rezerwa na demontaż i odtworzenie miejsca po zakończeniu użytkowania środka trwałego wpływa na jego wartość początkową (MSR 16 / MSR 37)?",
+"answers": [
+"Szacowana kwota rezerwy zwiększa wartość początkową środka trwałego w dacie ujęcia.",
+"Kwotę rezerwy odnosi się jednorazowo w pozostałe koszty operacyjne w dacie oddania aktywa do użytkowania.",
+"Rezerwę tworzy się stopniowo przez cały okres użytkowania aktywa w ciężar kosztów finansowych.",
+"Koszty demontażu ujmuje się dopiero w momencie ich faktycznego poniesienia na koniec okresu eksploatacji."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSR 16 par. 16(c) cena nabycia lub koszt wytworzenia pozycji rzeczowych aktywów trwałych obejmuje szacunkowe koszty demontażu i usunięcia składnika aktywów oraz przeprowadzenia renowacji miejsca, w którym się znajdował.",
+"multiple": false
+},
+{
+"id": "msr_029",
+"question": "Zgodnie z MSR 8, jak należy zaksięgować zmianę polityki (zasad) rachunkowości?",
+"answers": [
+"Retrospektywnie, przekształcając dane porównawcze za poprzednie okresy tak, jakby nowa polityka była stosowana od zawsze.",
+"Prospektywnie, ujmując skutki zmiany wyłącznie w bieżącym i przyszłych okresach sprawozdawczych.",
+"Poprzez odniesienie jednorazowej korekty w pozostałe przychody lub koszty operacyjne bieżącego roku.",
+"W zależności od decyzji biegłego rewidenta badającego sprawozdanie."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSR 8 par. 19 i 22 dobrowolną zmianę zasad (polityki) rachunkowości stosuje się retrospektywnie (o ile nie jest to niewykonalne w praktyce), korygując bilans otwarcia każdego elementu kapitału własnego oraz dane porównawcze.",
+"multiple": false
+},
+{
+"id": "msr_030",
+"question": "Które z poniższych wyłączeń umożliwia leasingobiorcy nieujmowanie w bilansie aktywa z tytułu prawa do użytkowania oraz zobowiązania leasingowego zgodnie z MSSF 16?",
+"answers": [
+"Umowa dotyczy składnika aktywów o niskiej wartości lub jest umową krótkoterminową (do 12 miesięcy), a leasingobiorca wybrał zwolnienie z ujęcia bilansowego.",
+"Umowa dotyczy nieruchomości biurowej wynajmowanej na okres 5 lat bez opcji wykupu.",
+"Leasingodawca klasyfikuje umowę jako leasing operacyjny w swoich księgach.",
+"Wartość godziwa przedmiotu leasingu jest niższa niż 50% sumy bilansowej leasingobiorcy."
+],
+"correctAnswers": [0],
+"explanation": "MSSF 16 par. 5 przewiduje dwa fakultatywne zwolnienia z ujęcia bilansowego dla leasingobiorcy: dla leasingu krótkoterminowego (do 12 miesięcy bez opcji kupna) oraz leasingu, w którym bazowy składnik aktywów ma niską wartość.",
+"multiple": false
+},
+{
+"id": "msr_031",
+"question": "Zgodnie z MSR 37 „Rezerwy, zobowiązania warunkowe i aktywa warunkowe”, w którym z poniższych przypadków jednostka ma obowiązek utworzyć rezerwę w bilansie?",
+"answers": [
+"Gdy na jednostce ciąży obecny obowiązek (prawny lub zwyczajowo oczekiwany), prawdopodobny jest wypływ środków zawierających korzyści ekonomiczne i można dokonać wiarygodnego szacunku kwoty tego obowiązku.",
+"Gdy istnieje jedynie możliwość wypływu środków w przyszłości z tytułu zdarzenia przeszłego, a jej prawdopodobieństwo jest niskie.",
+"Na pokrycie przyszłych strat operacyjnych planowanych w budżecie na kolejny rok obrotowy.",
+"Gdy jednostka rozważa przeprowadzenie restrukturyzacji, ale nie zatwierdziła jeszcze szczegółowego planu ani nie ogłosiła go zainteresowanym stronom."
+],
+"correctAnswers": [0],
+"explanation": "MSR 37 par. 14 określa trzy łączne warunki ujęcia rezerwy: obecny obowiązek wynikający ze zdarzeń przeszłych, prawdopodobieństwo wypływu środków (ponad 50%) oraz możliwość wiarygodnego oszacowania kwoty obowiązku.",
+"multiple": false
+},
+{
+"id": "msr_032",
+"question": "Jak zgodnie z MSR 7 „Sprawozdanie z przepływów pieniężnych” klasyfikuje się zapłacone odsetki oraz otrzymane dywidendy w sprawozdaniu jednostki niebędącej instytucją finansową?",
+"answers": [
+"Zapłacone odsetki można zaklasyfikować do działalności operacyjnej lub finansowej, a otrzymane dywidendy do działalności operacyjnej lub inwestycyjnej (przy zachowaniu ciągłości w kolejnych okresach).",
+"Zarówno zapłacone odsetki, jak i otrzymane dywidendy muszą być bezwzględnie ujmowane w działalności operacyjnej.",
+"Zapłacone odsetki ujmuje się zawsze w działalności inwestycyjnej, a otrzymane dywidendy w działalności finansowej.",
+"Oba przepływy prezentuje się poza rachunkiem przepływów pieniężnych w zestawieniu zmian w kapitale własnym."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSR 7 par. 33 zapłacone odsetki oraz otrzymane odsetki i dywidendy w jednostce innej niż instytucja finansowa mogą być klasyfikowane jako operacyjne lub odpowiednio finansowe (zapłacone odsetki) i inwestycyjne (otrzymane dywidendy/odsetki), pod warunkiem spójnego podejścia w kolejnych okresach.",
+"multiple": false
+},
+{
+"id": "msr_033",
+"question": "Zgodnie z MSSF 5 „Aktywa trwałe przeznaczone do sprzedaży oraz działalność zaniechana”, w jakiej wartości wycenia się składnik aktywów trwałych bezpośrednio po zaklasyfikowaniu go jako przeznaczony do sprzedaży?",
+"answers": [
+"W niższej z dwóch wartości: jego dotychczasowej wartości bilansowej oraz wartości godziwej pomniejszonej o koszty doprowadzenia do sprzedaży (i zaprzestaje się jego amortyzacji).",
+"W wyższej z dwóch wartości: wartości użytkowej oraz wartości odtworzeniowej, kontynuując amortyzację aż do dnia podpisania aktu sprzedaży.",
+"W cenie nabycia bez dokonywania jakichkolwiek odpisów aktualizujących.",
+"W wartości godziwej powiększonej o szacowane koszty transakcyjne."
+],
+"correctAnswers": [0],
+"explanation": "MSSF 5 par. 15 oraz par. 25 wskazują, że aktywa przeznaczone do sprzedaży wycenia się w niższej z dwóch kwot: wartości bilansowej oraz wartości godziwej pomniejszonej o koszty doprowadzenia do sprzedaży, oraz nie dokonuje się ich amortyzacji.",
+"multiple": false
+},
+{
+"id": "msr_034",
+"question": "Jak zgodnie z MSR 21 „Skutki zmian kursów wymiany walut obcych” przelicza się na dzień bilansowy niepieniężne pozycje bilansowe wyceniane według kosztu historycznego wyrażonego w walucie obcej (np. środki trwałe lub zapasy)?",
+"answers": [
+"Przy zastosowaniu kursu wymiany z dnia zawarcia transakcji (kursu historycznego).",
+"Przy zastosowaniu kursu zamknięcia (średniego kursu NBP) obowiązującego na dzień bilansowy, a różnice odnosi się w wynik finansowy.",
+"Przy zastosowaniu średniego kursu z całego roku obrotowego.",
+"Przy zastosowaniu kursu zamknięcia z dnia bilansowego, a różnice odnosi się w inne całkowite dochody (OCI)."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSR 21 par. 23(b) pozycje niepieniężne wyceniane według kosztu historycznego wyrażonego w walucie obcej przelicza się przy zastosowaniu kursu wymiany z dnia transakcji.",
+"multiple": false
+},
+{
+"id": "msr_035",
+"question": "Zgodnie z MSSF 3 „Połączenia jednostek”, w jaki sposób jednostka przejmująca ujmuje zysk z okazyjnego nabycia (tzw. ujemną wartość firmy), gdy wartość godziwa przejętych identyfikowalnych aktywów netto przewyższa przekazaną zapłatę?",
+"answers": [
+"Po ponownej weryfikacji poprawności wyceny przejętych aktywów i zobowiązań ujmuje powstały zysk bezpośrednio w rachunku zysków i strat na dzień przejęcia.",
+"Rozlicza go w czasie jako rozliczenia międzyokresowe przychodów przez okres amortyzacji przejętych aktywów trwałych.",
+"Ujmuje go bezpośrednio w kapitale zapasowym bez wpływu na wynik finansowy.",
+"Pomniejsza o tę kwotę wartość bilansową przejętych środków trwałych proporcjonalnie do ich wartości."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSSF 3 par. 34 i 36 po dokonaniu ponownej oceny kompletności i wyceny przejętych aktywów i zobowiązań jednostka przejmująca ujmuje wynikający z okazyjnego nabycia zysk w zysku lub stracie na dzień przejęcia.",
+"multiple": false
+},
+{
+"id": "msr_036",
+"question": "Jak zgodnie z MSR 10 „Zdarzenia następujące po zakończeniu okresu sprawozdawczego” należy postąpić w przypadku ogłoszenia upadłości dużego odbiorcy po dniu bilansowym, jeśli jego trudna sytuacja finansowa istniała już na dzień bilansowy?",
+"answers": [
+"Jest to zdarzenie wymagające dokonania korekt – jednostka musi skorygować odpis aktualizujący wartość należności od tego odbiorcy w sprawozdaniu za zamykany rok.",
+"Jest to zdarzenie niewymagające dokonania korekt – jednostka wyłącznie opisuje ten fakt w informacji dodatkowej bez zmiany kwot w bilansie.",
+"Zdarzenie to ujmuje się dopiero w księgach rachunkowych kolejnego roku obrotowego w dacie postanowienia sądu.",
+"Należy utworzyć rezerwę na zobowiązania w pasywach bilansu."
+],
+"correctAnswers": [0],
+"explanation": "MSR 10 par. 9(b)(i) wymienia upadłość odbiorcy następującą po dniu bilansowym (jako potwierdzenie straty istniejącej już na dzień bilansowy) jako klasyczny przykład zdarzenia wymagającego dokonania korekt w sprawozdaniu finansowym.",
+"multiple": false
+},
+{
+"id": "msr_037",
+"question": "W jaki sposób zgodnie z MSR 20 „Dotacje rządowe oraz ujawnianie informacji na temat pomocy rządowej” można zaprezentować w bilansie otrzymaną dotację dotyczącą aktywów (np. na zakup maszyny produkcyjnej)?",
+"answers": [
+"Albo jako rozliczenia międzyokresowe przychodów (ujmowane w wyniku finansowym systematycznie przez okres użytkowania aktywa), albo poprzez pomniejszenie wartości bilansowej tego składnika aktywów.",
+"Wyłącznie jako jednorazowy przychód w rachunku zysków i strat w momencie wpływu środków pieniężnych na rachunek bankowy.",
+"Wyłącznie jako zwiększenie kapitału własnego (kapitału zapasowego) jednostki.",
+"Jako zobowiązanie długoterminowe z tytułu kredytów i pożyczek."
+],
+"correctAnswers": [0],
+"explanation": "MSR 20 par. 24 dopuszcza dwie alternatywne metody prezentacji w sprawozdaniu z sytuacji finansowej dotacji do aktywów: ujęcie jej jako rozliczeń międzyokresowych przychodów lub odjęcie dotacji przy ustalaniu wartości bilansowej składnika aktywów.",
+"multiple": false
+},
+{
+"id": "msr_038",
+"question": "Zgodnie z MSSF 13 „Ustalanie wartości godziwej”, na którym poziomie hierarchii wartości godziwej (fair value hierarchy) znajdują się dane wejściowe obejmujące notowane ceny (nieskorygowane) na aktywnych rynkach dla identycznych aktywów lub zobowiązań?",
+"answers": [
+"Na Poziomie 1 (Level 1).",
+"Na Poziomie 2 (Level 2).",
+"Na Poziomie 3 (Level 3).",
+"Poza hierarchią wartości godziwej."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSSF 13 par. 76 dane wejściowe Poziomu 1 to notowane (nieskorygowane) ceny na aktywnych rynkach dla identycznych aktywów lub zobowiązań, do których jednostka ma dostęp na dzień wyceny.",
+"multiple": false
+},
+{
+"id": "msr_039",
+"question": "Jak według MSR 19 „Świadczenia pracownicze” ujmuje się zyski i straty aktuarialne powstające przy wycenie programów określonych świadczeń po okresie zatrudnienia (np. rezerw na odprawy emerytalne)?",
+"answers": [
+"Bezpośrednio w innych całkowitych dochodach (OCI) w okresie, w którym powstały, bez późniejszego przeklasyfikowania do rachunku zysków i strat.",
+"Bezpośrednio w rachunku zysków i strat jako koszty wynagrodzeń w okresie ich powstania.",
+"Rozlicza się je w czasie w wyniku finansowym przez średni oczekiwany pozostały okres zatrudnienia pracowników (metoda korytarzowa).",
+"Ujmuje się je jako korektę kapitału podstawowego."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSR 19 par. 120(c) oraz 122 ponowna wycena zobowiązania netto z tytułu określonych świadczeń (w tym zyski i straty aktuarialne) jest ujmowana w innych całkowitych dochodach (OCI) i nie podlega późniejszej reklasyfikacji do zysku lub straty.",
+"multiple": false
+},
+{
+"id": "msr_040",
+"question": "Zgodnie z MSR 33 „Zysk przypadający na jedną akcję”, kiedy potencjalne akcje zwykłe (np. obligacje zamienne na akcje lub opcje menedżerskie) uznaje się za rozwadniające?",
+"answers": [
+"Wtedy i tylko wtedy, gdy ich zamiana na akcje zwykłe spowodowałaby obniżenie zysku na akcję (lub zwiększenie straty na akcję) z działalności kontynuowanej.",
+"Zawsze, niezależnie od tego, czy ich konwersja obniża, czy podwyższa zysk na akcję.",
+"Wyłącznie wtedy, gdy cena wykonania opcji jest wyższa od aktualnej ceny rynkowej akcji.",
+"Tylko w sytuacji, gdy jednostka poniosła stratę netto z działalności kontynuowanej."
+],
+"correctAnswers": [0],
+"explanation": "Zgodnie z MSR 33 par. 41 potencjalne akcje zwykłe traktuje się jako rozwadniające wtedy i tylko wtedy, gdy ich konwersja na akcje zwykłe obniżyłaby zysk na akcję lub zwiększyłaby stratę na akcję z działalności kontynuowanej.",
+"multiple": false
+}
+]
+}
